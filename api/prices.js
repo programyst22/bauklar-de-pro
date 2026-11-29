@@ -1,6 +1,6 @@
 const { requireUser, getOwnSubscription } = require("./_lib/auth");
 module.exports = async function handler(req,res) {
- res.setHeader('Cache-Control','s-maxage=600, stale-while-revalidate=1800');
+ res.setHeader('Cache-Control','private, no-store');
  if(req.method!=='GET') return res.status(405).json({error:'Method not allowed'});
  try {
  const {user,token}=await requireUser(req);
