@@ -99,7 +99,7 @@
     if(!['pro','business'].includes(window.bkSubscription?.plan)||!['active','trialing'].includes(window.bkSubscription?.status)){status.textContent='Live-Preisvergleich ist ab PRO verfügbar. Bitte Tarif upgraden.';return;}btn.disabled=true;status.textContent='Поиск предложений…';out.innerHTML='';
     try{
       const items=selectedMaterials.filter(m=>m.enabled).slice(0,8);
-      const results=await Promise.all(items.map(async m=>{const session=(await window.supabaseClientForBilling?.())||null;const r=await fetch('/api/prices?store='+encodeURIComponent(store)+'&q='+encodeURIComponent(m.query||m.name),{headers:window.bkGetAuthHeaders?await window.bkGetAuthHeaders():{}});const data=await r.json();if(!r.ok)throw new Error(data.error||('HTTP '+r.status));return {material:m,data};}));
+      const results=await Promise.all(items.map(async m=>{const r=await fetch('/api/prices?store='+encodeURIComponent(store)+'&q='+encodeURIComponent(m.query||m.name),{headers:window.bkGetAuthHeaders?await window.bkGetAuthHeaders():{}});const data=await r.json();if(!r.ok)throw new Error(data.error||('HTTP '+r.status));return {material:m,data};}));
       let html='';
       for(const entry of results){const m=entry.material,offers=(entry.data.offers||[]).filter(p=>Number(p.price)>0).sort((a,b)=>a.price-b.price);if(!offers.length){html+='<div style="padding:8px 0;border-top:1px solid #e7ebf2;font-size:11px"><b>'+esc(m.name)+'</b>: '+esc((entry.data.errors||[]).map(e=>e.store+': '+e.message).join('; ')||'Нет совпадений')+'</div>';continue;}
         html+='<div style="padding:10px 0;border-top:1px solid #e7ebf2;font-size:11px"><b>'+esc(m.name)+'</b>';
