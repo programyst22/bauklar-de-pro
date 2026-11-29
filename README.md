@@ -11,7 +11,10 @@ Mobile-first web app for small finishing-trade businesses in Germany.
 ## MVP functions
 - Email/password registration and login via Supabase Auth
 - Personal project list with customer and location fields
-- Live cost calculator: material quantity, material cost, labor time, labor cost, overhead, target margin, offer price and estimated profit
+- Live result-first calculator with animated estimate, ±12% price range, regional coefficients, material/labor/site ancillary costs, overhead, target margin, assumptions, and cost breakdown
+- Shareable calculation URLs and browser PDF/print export
+- Editable calculator rates and regional factors in Supabase `calculation_config`
+- Jest unit tests for the calculation engine, with GitHub Actions syntax checks
 - Saved calculation history
 - Responsive desktop and phone layouts
 
