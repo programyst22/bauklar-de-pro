@@ -18,4 +18,5 @@
     nebenkosten:{architekt:0.12,behoerden:0.02,geologie:0.01,anschluesse:0.03}
   };
   root.BAUKLAR_COST_CONFIG=Object.freeze(CONFIG);
+  if(typeof module!=="undefined"&&module.exports)module.exports=CONFIG;
 })(typeof window!=="undefined"?window:globalThis);
