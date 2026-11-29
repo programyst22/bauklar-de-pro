@@ -62,7 +62,7 @@
   window.calculate=function(){
     if(!$('bkMode')) return originalCalculate();
     updateArea();
-    const g=geometry(),area=g.area,layers=g.layers,waste=num('waste'),minutes=num('minutes'),hourly=num('hourly'),overhead=num('overhead'),margin=Math.min(90,num('margin'));
+    const g=geometry(),area=g.area,layers=Math.max(1,num('layers',1)),waste=num('waste'),minutes=num('minutes'),hourly=num('hourly'),overhead=num('overhead'),margin=Math.min(90,num('margin'));
     const breakdown=selectedMaterials.filter(m=>m.enabled).map(m=>{
       const quantity=materialQuantity(m,g,area,waste),packSize=Math.max(.0001,Number(m.packSize)||1),packs=ceil(quantity/packSize),unitPrice=Math.max(0,Number(m.customPrice??m.price)||0);
       return {...m,quantity,packs,packSize,lineTotal:packs*unitPrice};
@@ -75,8 +75,12 @@
   const oldRender=window.renderMaterialList;
   window.renderMaterialList=function(){
     oldRender();
+    const g=geometry(),area=g.area,waste=num('waste');
     document.querySelectorAll('#materialList .material-row').forEach((row,i)=>{
-      const m=selectedMaterials[i];if(!m||row.querySelector('[data-pack-size]'))return;
+      const m=selectedMaterials[i];if(!m)return;
+      const q=materialQuantity(m,g,area,waste);
+      const meta=row.querySelector('.material-meta');if(meta)meta.textContent='Bedarf nach Aufmaß: '+fmt(q)+' '+m.unit+' · Gebinde: '+fmt(Number(m.packSize)||1)+' '+m.unit;
+      if(row.querySelector('[data-pack-size]'))return;
       const fields=row.querySelector('.material-fields');if(!fields)return;
       const div=document.createElement('div');div.innerHTML='<label>Gebindeinhalt ('+esc(m.unit)+')</label><input data-pack-size type="number" min=".001" step=".001" value="'+(Number(m.packSize)||1)+'">';
       fields.appendChild(div);div.querySelector('input').addEventListener('change',e=>{m.packSize=Math.max(.001,Number(e.target.value)||1);window.calculate()});
