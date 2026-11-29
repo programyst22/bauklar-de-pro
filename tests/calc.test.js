@@ -2,6 +2,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const config=require("../baukosten-config.js");
 const engine=require("../calc.js");
+// Regression coverage for range, breakdown, optional extras, regional factors and invalid input.
 const base={type:"einfamilienhaus",area:150,quality:"mittel",region:"standard",basement:false,garage:false};
 test("typical house returns ordered uncertainty range and complete breakdown",()=>{const r=engine.calculate(base,config);assert.ok(r.min<r.mid&&r.mid<r.max);assert.equal(Object.keys(r.breakdown).length,7);assert.equal(Object.keys(r.ancillary).length,4);assert.ok(r.ancillaryCost>0);});
 test("basement and garage increase estimate",()=>{const a=engine.calculate(base,config),b=engine.calculate({...base,basement:true,garage:true},config);assert.ok(b.mid>a.mid);});
