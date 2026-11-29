@@ -91,7 +91,7 @@
   };
   function inferPackSize(product,unit){
     const text=(String(product.name||'')+' '+String(product.subtitle||'')).toLowerCase().replace(',','.');
-    const patterns={kg:/([0-9]+(?:\\.[0-9]+)?)\\s*kg\\b/,Liter:/([0-9]+(?:\\.[0-9]+)?)\\s*l(?:iter)?\\b/,m:/([0-9]+(?:\\.[0-9]+)?)\\s*m(?:eter)?\\b/,'m²':/([0-9]+(?:\\.[0-9]+)?)\\s*m(?:²|2)\\b/,Stück:/([0-9]+)\\s*(?:stück|stk|pcs|schrauben)\\b/};
+    const patterns={kg:/([0-9]+(?:\.[0-9]+)?)\s*kg\b/,Liter:/([0-9]+(?:\.[0-9]+)?)\s*l(?:iter)?\b/,m:/([0-9]+(?:\.[0-9]+)?)\s*m(?:eter)?\b/,'m²':/([0-9]+(?:\.[0-9]+)?)\s*m(?:²|2)\b/,Stück:/([0-9]+)\s*(?:stück|stk|pcs|schrauben)\b/};
     const match=patterns[unit]?.exec(text);return match?Math.max(.0001,Number(match[1])||1):1;
   }
   async function fetchPrices(){
