@@ -21,7 +21,7 @@
 const SUPABASE_URL='https://wotnylzhdnoalotcaffk.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_5UcPkzYNj4-xUjz7_FXr_g_LzuSGVVV';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let user=null, projects=[], calculations=[], subscription={plan:'free',status:'inactive'}, isSignup=false, lang='de';
+let user=null, projects=[], calculations=[], subscription={plan:'free',status:'inactive'}, isSignup=false, lang='de';\nwindow.bkGetAuthHeaders=async()=>{const {data}=await sb.auth.getSession();return data.session?{Authorization:'Bearer '+data.session.access_token}:{}};\n
 
 const materialSystems={
 trockenbau:[
