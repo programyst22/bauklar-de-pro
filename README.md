@@ -13,7 +13,7 @@ Mobile-first web app for small finishing-trade businesses in Germany.
 - Personal project list with customer and location fields
 - Live cost calculator: material quantity, material cost, labor time, labor cost, overhead, target margin, offer price and estimated profit
 - Saved calculation history
-- Responsive desktop and phone layouts
+- Responsive desktop and phone layouts\n- House-construction estimator with live uncertainty range, building-stage breakdown, ancillary costs, region/quality assumptions, shareable links and print-to-PDF
 
 ## Stack
 - Frontend: static HTML/CSS/JavaScript
@@ -83,3 +83,12 @@ Before enabling paid subscriptions, configure these Vercel Preview variables for
 Set the Stripe webhook URL to the preview deployment's `/api/billing/webhook` route and subscribe to the event types handled in `api/billing/webhook.js`. Configure the Stripe Customer Portal for plan changes, payment-method updates and cancellation. Run test-mode checkout, webhook, renewal, cancellation and entitlement tests before moving billing to production.
 
 Before public launch in Germany, supply and review the operator's legal identity and contact details for the Impressum, Datenschutz, subscription terms, price/tax disclosure and statutory cancellation flow. These cannot be completed with invented company details.
+
+
+## v1.4 — Hausbau cost estimator\n- The full app uses a sober graphite/amber palette, reduced shadows and radii, tabular figures, a live result-first trade calculator, and a touch-friendly area slider.
+- Added a separate house-construction planning calculator with a live estimate, an editable assumptions module, category breakdown, ancillary construction costs, uncertainty band, shareable URL and print-to-PDF.
+- Pure calculation engine is in `calc.js`; editable planning assumptions are in `baukosten-config.js`; automated tests use Node's built-in test runner in `tests/calc.test.js`.
+- The current regional factors for Bavaria (1.18) and Saxony (0.92), base rates, quality multipliers and extras are provisional example assumptions, not official state-specific Destatis factors. Validate them against real local quotes before commercial use.
+- The national Destatis residential-building construction price index is shown separately as a benchmark (Q3 2026: 141.7, base 2021=100); it is not misrepresented as a Bundesland coefficient.
+- PDF uses browser print; saved estimates are stored in the existing calculations table when the user has an active subscription. Share links carry calculator parameters in the URL.
+- This is a new residential construction estimator alongside the existing trade calculators; it does not replace the Maler/Trockenbau/Spachtel/Boden calculation flows.
