@@ -94,7 +94,7 @@ body{background:radial-gradient(ellipse at 92% 0%,#ffe8dc 0,transparent 34%),var
 const SUPABASE_URL='https://wotnylzhdnoalotcaffk.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_5UcPkzYNj4-xUjz7_FXr_g_LzuSGVVV';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let user=null, projects=[], calculations=[], subscription={plan:'free',status:'inactive'}, isSignup=false, lang='de';
+let user=null, projects=[], calculations=[], subscription={plan:'free',status:'inactive'}, isSignup=false, lang='ru';
 window.bkGetAuthHeaders=async()=>{const {data}=await sb.auth.getSession();return data.session?{Authorization:'Bearer '+data.session.access_token}:{}};
 
 
@@ -193,10 +193,111 @@ sb.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;ini
 const DE_RU={
 "ARBEITSBEREICH":"РАБОЧАЯ ЗОНА","KONTO":"АККАУНТ","HANDWERK. KLAR KALKULIERT.":"СТРОИТЕЛЬСТВО. ТОЧНЫЕ РАСЧЁТЫ.","DIGITALER BAU-ASSISTENT":"ЦИФРОВОЙ ПОМОЩНИК СТРОИТЕЛЯ","Willkommen zurück":"С возвращением","Melde dich an und verwalte deine Projekte und Kalkulationen an einem Ort.":"Войдите, чтобы управлять проектами и расчётами в одном месте.","E-Mail":"Электронная почта","Passwort":"Пароль","Anmelden":"Войти","Noch kein Konto?":"Ещё нет аккаунта?","Konto erstellen":"Создать аккаунт","Du hast schon ein Konto?":"Уже есть аккаунт?","Registrieren":"Зарегистрироваться","DEIN HANDWERK. DEINE ZAHLEN.":"ТВОЯ РАБОТА. ТВОИ ЦИФРЫ.","Guten Tag 👋":"Добро пожаловать 👋","Dashboard":"Главная","Meine Projekte":"Мои проекты","Kalkulator":"Калькулятор","Kalkulationen":"Расчёты","Einstellungen":"Настройки","Aktive Projekte":"Активные проекты","Deine laufenden Aufträge":"Текущие заказы","Gespeicherte Berechnungen":"Сохранённые расчёты","Angebotswert":"Стоимость предложений","Summe deiner Kalkulationen":"Сумма расчётов","Kalkulierter Gewinn":"Расчётная прибыль","Geschätzter Deckungsbeitrag":"Ориентировочная прибыль","Schnell kalkulieren":"Быстрый расчёт","Wähle dein Gewerk und starte direkt.":"Выберите вид работ и начните расчёт.","Malerarbeiten":"Малярные работы","Wände, Decken, Anstriche":"Стены, потолки, покраска","Trockenbau":"Сухое строительство","Gipskarton, Profile, Flächen":"Гипсокартон, профили, поверхности","Spachtelarbeiten":"Шпаклёвочные работы","Q1–Q4, Schleifen, Finish":"Q1–Q4, шлифовка, финиш","Bodenverlegung":"Укладка пола","Laminat, Vinyl, Sockelleisten":"Ламинат, винил, плинтусы","Letzte Aktivitäten":"Последние действия","Deine zuletzt gespeicherten Werte.":"Ваши последние сохранённые данные.","Alle ansehen":"Посмотреть все","Noch keine Kalkulationen gespeichert.":"Расчётов пока нет.","Arbeitsbereich":"Рабочая область","Organisiere deine Aufträge strukturiert.":"Управляйте заказами и объектами.","+ Neues Projekt":"+ Новый проект","Erstelle dein erstes Projekt, um loszulegen.":"Создайте первый проект, чтобы начать.","Aufträge und Kunden übersichtlich verwalten.":"Удобное управление заказами и клиентами.","Noch keine Projekte angelegt.":"Проекты ещё не созданы.","Trage deine Mengen und betrieblichen Werte ein.":"Введите объёмы и рабочие параметры.","LIVE-BERECHNUNG":"РАСЧЁТ В РЕАЛЬНОМ ВРЕМЕНИ","Gewerk":"Вид работ","Bauweise / Materialsystem":"Технология / система материалов","Materialien für dieses System":"Материалы для этой системы","Fläche (m²)":"Площадь (м²)","Arbeitsgänge / Lagen":"Количество слоёв / проходов","Materialverbrauch pro m²":"Расход материала на м²","Materialpreis pro Einheit (€)":"Цена за единицу (€)","Verschnitt / Reserve (%)":"Запас / отходы (%)","Minuten pro m² / Lage":"Минут на м² / слой","Stundensatz (€)":"Почасовая ставка (€)","Betriebskosten / Zuschlag (%)":"Накладные расходы (%)","Zielmarge (%)":"Целевая маржа (%)","Projekt zuordnen (optional)":"Привязать проект (необязательно)","Ohne Projekt":"Без проекта","Notiz (optional)":"Заметка (необязательно)","z. B. Untergrund, Material, Besonderheiten":"Например, основание, материал, особенности","DEIN KALKULATIONSERGEBNIS":"РЕЗУЛЬТАТ РАСЧЁТА","Empfohlener Angebotspreis · netto":"Рекомендуемая цена · нетто","Materialmenge":"Количество материалов","Materialkosten":"Стоимость материалов","Arbeitszeit":"Рабочее время","Lohnkosten":"Стоимость работ","Gesamtkosten inkl. Zuschlag":"Общие затраты с накладными","Geschätzter Gewinn":"Расчётная прибыль","Kalkulation speichern":"Сохранить расчёт","Gespeicherte Kalkulationen":"Сохранённые расчёты","Deine Berechnungen auf einen Blick.":"Все ваши расчёты в одном месте.","Kontoeinstellungen":"Настройки аккаунта","Dein Zugang und deine Sprache.":"Ваш доступ и язык интерфейса.","Anzeigesprache":"Язык интерфейса","Abmelden":"Выйти","Dein Tarif":"Ваш тариф","Wähle den passenden BauKlar-Tarif.":"Выберите подходящий тариф BauKlar.","Start":"Главная","Projekte":"Проекты","Rechner":"Расчёт","Verlauf":"История","Konto":"Аккаунт","Einrechnen":"Учитывать","Bedarf (automatisch)":"Потребность (автоматически)","Preis pro":"Цена за","Verbrauch:":"Расход:","Bedarf ca.":"Потребность около","Kalkulationen kalkulieren":"Рассчитать стоимость","Malerarbeiten kalkulieren":"Расчёт малярных работ","Trockenbau kalkulieren":"Расчёт сухого строительства","Spachtelarbeiten kalkulieren":"Расчёт шпаклёвочных работ","Bodenverlegung kalkulieren":"Расчёт укладки пола","Noch kein aktiver Tarif. Wähle einen Tarif, um Projekte und Kalkulationen zu speichern.":"Нет активного тарифа. Выберите тариф, чтобы сохранять проекты и расчёты."
 };
+
+const EXTRA_RU={
+"DEIN HANDWERK. DEINE ZAHLEN.":"ТВОЁ ДЕЛО. ТВОИ РАСЧЁТЫ.",
+"ARBEITSBEREICH":"РАБОЧАЯ ЗОНА","KONTO":"АККАУНТ","DIGITALER BAU-ASSISTENT":"ЦИФРОВОЙ ПОМОЩНИК СТРОИТЕЛЯ",
+"Für Maler, Trockenbau, Spachtel & Boden.":"Для малярных работ, гипсокартона, шпаклёвки и напольных покрытий.",
+"Meine Projekte":"Мои проекты","Kalkulationen":"Расчёты","Einstellungen":"Настройки","Aktive Projekte":"Активные проекты",
+"Deine laufenden Aufträge":"Текущие заказы","Gespeicherte Berechnungen":"Сохранённые расчёты","Angebotswert":"Стоимость предложений",
+"Summe deiner Kalkulationen":"Общая сумма расчётов","Kalkulierter Gewinn":"Расчётная прибыль","Geschätzter Deckungsbeitrag":"Ориентировочная прибыль",
+"Schnell kalkulieren":"Быстрый расчёт","Wähle dein Gewerk und starte direkt.":"Выберите вид работ и начните расчёт.",
+"Wände, Decken, Anstriche":"Стены, потолки, окрашивание","Gipskarton, Profile, Flächen":"Гипсокартон, профили, поверхности",
+"Q1–Q4, Schleifen, Finish":"Q1–Q4, шлифование, финишная отделка","Laminat, Vinyl, Sockelleisten":"Ламинат, винил, плинтусы",
+"Letzte Aktivitäten":"Последние действия","Deine zuletzt gespeicherten Werte.":"Последние сохранённые данные.",
+"Alle ansehen":"Посмотреть все","Noch keine Kalkulationen gespeichert.":"Пока нет сохранённых расчётов.",
+"Arbeitsbereich":"Рабочая область","Organisiere deine Aufträge strukturiert.":"Управляйте заказами и объектами в одном месте.",
+"Erstelle dein erstes Projekt, um loszulegen.":"Создайте первый проект, чтобы начать работу.",
+"Aufträge und Kunden übersichtlich verwalten.":"Удобное управление заказами и клиентами.",
+"Noch keine Projekte angelegt.":"Проекты ещё не созданы.",
+"Trage deine Mengen und betrieblichen Werte ein.":"Введите объёмы и рабочие параметры.",
+"Berechnungsart":"Способ расчёта","Fläche manuell eingeben":"Ввести площадь вручную","Wände berechnen":"Рассчитать стены",
+"Decke berechnen":"Рассчитать потолок","Wände + Decke":"Стены и потолок","Wandlänge je Wand (m)":"Длина одной стены (м)",
+"Wandhöhe (m)":"Высота стены (м)","Anzahl gleicher Wände":"Количество одинаковых стен","Anzahl Türen":"Количество дверей",
+"Türbreite (m)":"Ширина двери (м)","Türhöhe (m)":"Высота двери (м)","Anzahl Fenster":"Количество окон",
+"Fensterbreite (m)":"Ширина окна (м)","Fensterhöhe (m)":"Высота окна (м)","Deckenlänge (m)":"Длина потолка (м)",
+"Deckenbreite (m)":"Ширина потолка (м)","Gipskarton-Lagen":"Количество слоёв гипсокартона",
+"Profil-/Ständerabstand (cm)":"Шаг профилей / стоек (см)","Plattenbreite (m)":"Ширина листа (м)",
+"Plattenlänge (m)":"Длина листа (м)","Blocklänge (cm)":"Длина блока (см)","Blockhöhe (cm)":"Высота блока (см)",
+"GENAUES AUFMASS · v1.1":"ТОЧНЫЙ ЗАМЕР · v1.1","Wandfläche brutto:":"Общая площадь стен:","Öffnungen:":"Проёмы:",
+"Wand netto:":"Площадь стен за вычетом проёмов:","Decke:":"Потолок:","Berechnungsfläche:":"Площадь для расчёта:",
+"Öffnungen werden von der Wandfläche abgezogen.":"Площадь дверных и оконных проёмов вычитается из площади стен.",
+"Platten, Profile und Blöcke werden nach den eingegebenen Abmessungen berechnet.":"Количество листов, профилей и блоков рассчитывается по введённым размерам.",
+"Hersteller-Systemvorgaben und statische Planung haben Vorrang.":"Требования производителя к системе и конструктивный расчёт имеют приоритет.",
+"PREISVERGLEICH":"СРАВНЕНИЕ ЦЕН","Alle Shops":"Все магазины","Preise vergleichen":"Сравнить цены",
+"Preisabfrage über API.SH. Der API-Schlüssel bleibt serverseitig in Vercel.":"Поиск цен через API.SH. Ключ API хранится на сервере Vercel.",
+"Preisvergleich":"Сравнение цен","Einrechnen":"Учитывать в расчёте","Preis pro":"Цена за",
+"Bedarf (automatisch)":"Количество (автоматически)","Verbrauch:":"Расход:","Bedarf ca.":"Потребность примерно",
+"Bedarf nach Aufmaß:":"Потребность по замерам:","Gebinde:":"Упаковка:","Gebindeinhalt":"Количество в упаковке",
+"Stück":"шт.","Platte":"лист","Liter":"л","Packung":"упаковка",
+"Materialmenge":"Количество материалов","Materialkosten":"Стоимость материалов","Arbeitszeit":"Рабочее время",
+"Lohnkosten":"Стоимость работ","Gesamtkosten inkl. Zuschlag":"Общие затраты с накладными расходами",
+"Geschätzter Gewinn":"Расчётная прибыль","Empfohlener Angebotspreis · netto":"Рекомендуемая цена предложения · нетто",
+"Kalkulation speichern":"Сохранить расчёт","Netto-Kalkulation. Steuerliche Behandlung und Kleinunternehmerregelung bitte separat korrekt ausweisen.":"Расчёт без НДС. Налоговый режим и применение правила для малого предпринимателя необходимо указывать отдельно и корректно.",
+"Wichtig: Mengen und Preise sind Start-Schätzwerte, keine verbindlichen Hersteller-Verbrauchswerte oder Live-Shoppreise. Prüfe Gebindegrößen, Produktdatenblatt, Untergrund und Verschnitt vor der Bestellung. Preisnagel öffnet den Preisvergleich; der Suchbegriff wird beim Klick kopiert und muss dort eingefügt werden.":"Важно: количества и цены являются предварительными оценками, а не гарантированными нормами расхода производителя или актуальными ценами магазинов. Перед заказом проверьте размер упаковки, техническое описание продукта, основание и запас на отходы. Ссылка «Preisnagel» открывает сравнение цен; поисковый запрос копируется при нажатии — его нужно вставить на сайте.",
+"Gespeicherte Kalkulationen":"Сохранённые расчёты","Deine Berechnungen auf einen Blick.":"Все ваши расчёты в одном месте.",
+"GEWERK":"ВИД РАБОТ","FLÄCHE":"ПЛОЩАДЬ","MATERIAL":"МАТЕРИАЛЫ","ANGEBOT":"ПРЕДЛОЖЕНИЕ","GEWINN*":"ПРИБЫЛЬ*","DATUM":"ДАТА",
+"Noch keine Einträge.":"Записей пока нет.","Kontoeinstellungen":"Настройки аккаунта","Dein Zugang und deine Sprache.":"Данные аккаунта и язык интерфейса.",
+"Anzeigesprache":"Язык интерфейса","Dein Tarif":"Ваш тариф","Wähle den passenden BauKlar-Tarif.":"Выберите подходящий тариф BauKlar.",
+"pro Monat":"в месяц","Für den Einstieg":"Для начала работы","Für selbstständige Handwerker":"Для самостоятельных мастеров",
+"Für wachsende Betriebe":"Для растущих компаний","4 Basis-Kalkulatoren":"4 основных калькулятора",
+"Bis zu 3 aktive Projekte":"До 3 активных проектов","Kalkulationsverlauf":"История расчётов",
+"Alle 4 Gewerke + Aufmaß":"Все 4 вида работ и замеры","Unbegrenzte Projekte":"Неограниченное количество проектов",
+"Live-Preisvergleich der Materialien":"Сравнение актуальных цен на материалы",
+"Kunden-, Material- und Gewinnübersicht":"Обзор клиентов, материалов и прибыли",
+"PDF-Angebote: nächster Ausbauschritt":"PDF-предложения: следующий этап разработки",
+"Alle PRO-Funktionen":"Все функции тарифа PRO","Für mehrere Mitarbeiter und Teams":"Для нескольких сотрудников и команд",
+"Erweiterte Betriebsanalysen":"Расширенная аналитика бизнеса",
+"Teamverwaltung wird in der nächsten Ausbaustufe freigeschaltet":"Управление командой будет добавлено в следующем обновлении",
+"Abrechnung monatlich. Die Zahlung wird sicher über Stripe abgewickelt.":"Оплата ежемесячно. Платёж безопасно обрабатывается через Stripe.",
+"Abo verwalten / kündigen":"Управлять подпиской / отменить","Aktueller Tarif":"Текущий тариф",
+"Zahlung verwalten":"Управлять оплатой","Im Portal wechseln":"Изменить в личном кабинете","Tarif wählen":"Выбрать тариф",
+"Preise in EUR, monatliche Abrechnung. Die Funktionen „PDF-Angebote“ und „Teamverwaltung“ sind noch im Ausbau und werden erst nach Freischaltung als verfügbar ausgewiesen. Vertragsbedingungen, Laufzeit, Kündigung und steuerliche Angaben müssen vor dem öffentlichen Verkaufsstart ergänzt und geprüft werden.":"Цены указаны в евро, оплата ежемесячная. Функции «PDF-предложения» и «Управление командой» ещё разрабатываются и станут доступны после отдельного запуска. До публичного старта продаж необходимо дополнить и проверить условия договора, срок действия, отмену подписки и налоговую информацию.",
+"Anmeldung fehlgeschlagen.":"Не удалось войти в аккаунт.","Bitte E-Mail und Passwort (mindestens 8 Zeichen) eingeben.":"Введите электронную почту и пароль (не менее 8 символов).",
+"Registrierung erfolgreich. Bitte bestätige deine E-Mail und melde dich danach an.":"Регистрация прошла успешно. Подтвердите адрес электронной почты, затем войдите в аккаунт.",
+"Zahlung abgeschlossen. Dein Tarif wird bestätigt …":"Оплата завершена. Подтверждаем ваш тариф…",
+"Dein Tarif ist jetzt aktiv.":"Ваш тариф активирован.","Die Bestätigung dauert noch. Bitte in Kürze erneut laden.":"Подтверждение ещё выполняется. Обновите страницу немного позже.",
+"Checkout abgebrochen. Es wurde kein Tarif aktiviert.":"Оплата отменена. Тариф не был активирован.",
+"Zum Speichern benötigst du einen aktiven Tarif. Öffne Kontoeinstellungen → Dein Tarif.":"Для сохранения нужен активный тариф. Откройте «Настройки аккаунта» → «Ваш тариф».",
+"Bitte eine Fläche größer 0 eingeben.":"Введите площадь больше 0.",
+"Kalkulation gespeichert.":"Расчёт сохранён.","Speichern fehlgeschlagen:":"Не удалось сохранить:","Daten konnten nicht vollständig geladen werden. Bitte Datenbankrechte prüfen.":"Не удалось полностью загрузить данные. Проверьте права доступа к базе данных.",
+"Bitte zuerst einen Tarif aktivieren. Öffne Kontoeinstellungen → Dein Tarif.":"Сначала активируйте тариф. Откройте «Настройки аккаунта» → «Ваш тариф».",
+"START erlaubt maximal 3 aktive Projekte. Upgrade auf PRO für unbegrenzte Projekte.":"Тариф START позволяет иметь не более 3 активных проектов. Перейдите на PRO, чтобы создавать проекты без ограничений.",
+"Projektname / Baustelle:":"Название проекта / строительного объекта:","Kunde (optional):":"Заказчик (необязательно):","Ort / PLZ (optional):":"Город / почтовый индекс (необязательно):",
+"Projekt angelegt.":"Проект создан.","Projekt konnte nicht gespeichert werden:":"Не удалось сохранить проект:",
+"Du wurdest abgemeldet.":"Вы вышли из аккаунта.","Sprache gespeichert.":"Язык сохранён.",
+"Live-Preisvergleich ist ab PRO verfügbar. Bitte Tarif upgraden.":"Сравнение актуальных цен доступно начиная с тарифа PRO. Обновите тариф.",
+"Поиск предложений…":"Поиск предложений…","Preisvergleich не выполнен:":"Не удалось выполнить сравнение цен:","Ручные цены доступны.":"Можно указать цены вручную.",
+"Keine aktivierten Materialien.":"Нет материалов, включённых в расчёт.","Keine Treffer":"Совпадений не найдено",
+"Preis übernommen.":"Цена применена.","Gebindegröße bitte prüfen.":"Проверьте размер упаковки.",
+"Vergleich abgeschlossen. Preise sind Momentaufnahmen; Versand, PLZ-Verfügbarkeit und Abholung können abweichen.":"Сравнение завершено. Цены актуальны на момент поиска; доставка, наличие по почтовому индексу и самовывоз могут отличаться.",
+"Artikel öffnen ↗":"Открыть товар ↗","Preis übernehmen":"Применить цену","Shopartikel ↗":"Товар в магазине ↗",
+"Metallständerwand (CW/UW + Gipskarton)":"Каркасная перегородка (профили CW/UW + гипсокартон)",
+"Mauerwerk – Hochlochziegel + Mauermörtel":"Кладка — пустотелый кирпич + кладочный раствор",
+"Mauerwerk – Porenbeton + Dünnbettmörtel":"Кладка — газобетон + тонкослойный клей",
+"CW-Profil 50/75/100 mm, 3 m":"Профиль CW 50/75/100 мм, 3 м","UW-Profil 50/75/100 mm, 3 m":"Профиль UW 50/75/100 мм, 3 м",
+"Gipskartonplatte 12,5 mm, 2,0 m²":"Лист гипсокартона 12,5 мм, 2,0 м²",
+"Schnellbauschrauben TN 25":"Саморезы для гипсокартона TN 25","Fugenspachtel für Gipskarton":"Шпаклёвка для швов гипсокартона",
+"Fugenband":"Лента для швов","Hochlochziegel (Format nach Wandplanung)":"Пустотелый кирпич (формат по проекту стены)",
+"Mauermörtel / Zementmörtel":"Кладочный / цементный раствор","Mauersand (falls vor Ort gemischt)":"Песок для кладки (если раствор замешивается на объекте)",
+"Porenbeton-Planstein":"Блок из автоклавного газобетона","Porenbeton-Dünnbettmörtel":"Тонкослойный клей для газобетона",
+"Wand-/Deckenanstrich":"Окрашивание стен и потолка","Tiefgrund":"Грунтовка глубокого проникновения",
+"Innenfarbe weiß":"Белая краска для внутренних работ","Maler-Abdeckband":"Малярная лента",
+"Gipskarton spachteln – Q2/Q3":"Шпаклевание гипсокартона — Q2/Q3","Fugenspachtel / Flächenspachtel":"Шпаклёвка для швов / сплошного выравнивания",
+"Schleifgitter / Schleifpapier":"Шлифовальная сетка / наждачная бумага",
+"Vinylboden schwimmend verlegen":"Укладка винилового пола плавающим способом","Vinylboden / Designboden":"Виниловое / дизайнерское напольное покрытие",
+"Trittschalldämmung":"Подложка для звукоизоляции пола","Sockelleiste":"Плинтус","Übergangsprofil":"Переходный профиль",
+"Fläche manuell eingeben":"Ввести площадь вручную","Wände berechnen":"Рассчитать стены","Decke berechnen":"Рассчитать потолок",
+"Anmelden":"Войти","Registrieren":"Зарегистрироваться","Konto erstellen":"Создать аккаунт"
+};
+Object.assign(DE_RU,EXTRA_RU);
+
 function translateNode(root=document.body){
  const dict=lang==='ru'?DE_RU:Object.fromEntries(Object.entries(DE_RU).map(([de,ru])=>[ru,de]));
+ const entries=Object.entries(dict).sort((a,b)=>b[0].length-a[0].length);
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
- let node;while((node=walker.nextNode())){const raw=node.nodeValue,trim=raw.trim();if(dict[trim])node.nodeValue=raw.replace(trim,dict[trim]);}
+ let node;while((node=walker.nextNode())){let value=node.nodeValue;for(const [from,to] of entries){if(value.includes(from))value=value.split(from).join(to);}if(value!==node.nodeValue)node.nodeValue=value;}
+ if(root.nodeType===Node.ELEMENT_NODE||root===document.body){const els=[root,...root.querySelectorAll('*')];for(const el of els){for(const attr of ['placeholder','title','aria-label']){const value=el.getAttribute?.(attr);if(!value)continue;let next=value;for(const [from,to] of entries){if(next.includes(from))next=next.split(from).join(to);}if(next!==value)el.setAttribute(attr,next);}}}
 }
 function applyLanguage(){
  lang=lang==='ru'?'ru':'de';
@@ -208,7 +309,7 @@ function applyLanguage(){
 }
 const languageObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='childList')r.addedNodes.forEach(n=>{if(n.nodeType===Node.ELEMENT_NODE)translateNode(n);else if(n.nodeType===Node.TEXT_NODE)translateNode(n.parentElement)});else if(r.type==='characterData')translateNode(r.target.parentElement)}});
 languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-try{lang=localStorage.getItem('bauklar-language')==='ru'?'ru':'de'}catch(e){lang='de'}
+try{lang=localStorage.getItem('bauklar-language')==='de'?'de':'ru'}catch(e){lang='ru'}
 
 applyLanguage();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
