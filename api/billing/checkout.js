@@ -17,7 +17,7 @@ module.exports = async function handler(req, res) {
     if (!stripeKey || !priceId) return res.status(503).json({ error: "Stripe is not configured yet. Missing STRIPE_SECRET_KEY or plan price ID." });
 
     const current = await getOwnSubscription(user.id, token);
-    if (["active", "trialing"].includes(current.status)) {
+    if (["active", "trialing", "past_due"].includes(current.status)) {
       return res.status(409).json({ error: "You already have an active subscription. Use subscription management instead." });
     }
 
