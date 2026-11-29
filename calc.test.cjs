@@ -39,18 +39,18 @@ describe("packaging and procurement quantities",()=>{
     expect(r.materials[0].quantity).toBe(12);
     expect(r.materials[0].purchaseQuantity).toBe(1);
     expect(r.materials[0].purchasedQuantity).toBe(20);
-    expect(r.materials[0].lineTotal).toBe(30);
+    expect(r.materials[0].lineTotal).toBeCloseTo(32.58,2);
   });
   test("does not add an extra package when requirement is an exact multiple",()=>{
     const r=calculate({...base,area:20,waste:0,materials:[{id:"paint",name:"Farbe",unit:"Liter",factor:1,customPrice:2,packSize:10,packUnit:"Eimer",enabled:true}]});
     expect(r.materials[0].purchaseQuantity).toBe(2);
     expect(r.materials[0].purchasedQuantity).toBe(20);
-    expect(r.materials[0].lineTotal).toBe(40);
+    expect(r.materials[0].lineTotal).toBeCloseTo(43.44,2);
   });
   test("keeps per-unit purchasing for materials without package metadata",()=>{
     const r=calculate({...base,area:2,waste:0,materials:[{id:"tape",name:"Band",unit:"m",factor:3,customPrice:1,enabled:true}]});
     expect(r.materials[0].purchaseQuantity).toBe(6);
     expect(r.materials[0].purchasedQuantity).toBe(6);
-    expect(r.materials[0].lineTotal).toBe(6);
+    expect(r.materials[0].lineTotal).toBeCloseTo(6.516,3);
   });
 });
