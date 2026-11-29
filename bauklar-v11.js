@@ -10,22 +10,23 @@
   function geometry(){
     const mode=$('bkMode')?.value||'manual';
     const wallGross=num('bkWallLength')*num('bkWallHeight')*num('bkWallCount');
-    const wallNet=Math.max(0,wallGross-num('bkOpeningArea'));
+    const openings=num('bkDoorCount')*num('bkDoorWidth')*num('bkDoorHeight')+num('bkWindowCount')*num('bkWindowWidth')*num('bkWindowHeight');
+    const wallNet=Math.max(0,wallGross-openings);
     const ceiling=num('bkCeilingLength')*num('bkCeilingWidth');
     const walls=mode==='walls'||mode==='wallsCeiling'?wallNet:0;
     const ceilArea=mode==='ceiling'||mode==='wallsCeiling'?ceiling:0;
     const area=mode==='manual'?num('area'):walls+ceilArea;
-    return {mode,wallGross,wallNet,ceiling,walls,ceilArea,area,layers:Math.max(1,num('bkBoardLayers',1)),spacing:num('bkStudSpacing',62.5),boardArea:num('bkBoardWidth',1.2)*num('bkBoardLength',2),blockArea:(num('bkBlockLength',49.8)/100)*(num('bkBlockHeight',24.9)/100)};
+    return {mode,wallGross,openings,wallNet,ceiling,walls,ceilArea,area,layers:Math.max(1,num('bkBoardLayers',1)),spacing:num('bkStudSpacing',62.5),boardArea:num('bkBoardWidth',1.2)*num('bkBoardLength',2),blockArea:(num('bkBlockLength',49.8)/100)*(num('bkBlockHeight',24.9)/100)};
   }
   function updateArea(){
     const g=geometry(); if(g.mode!=='manual' && $('area')) $('area').value=fmt(g.area);
-    const el=$('bkGeometrySummary'); if(el) el.innerHTML='Wandfläche brutto: <b>'+fmt(g.wallGross)+' m²</b> · Öffnungen: <b>−'+fmt(num('bkOpeningArea'))+' m²</b> · Wand netto: <b>'+fmt(g.wallNet)+' m²</b><br>Decke: <b>'+fmt(g.ceiling)+' m²</b> · Berechnungsfläche: <b>'+fmt(g.area)+' m²</b>';
+    const el=$('bkGeometrySummary'); if(el) el.innerHTML='Wandfläche brutto: <b>'+fmt(g.wallGross)+' m²</b> · Öffnungen: <b>−'+fmt(g.openings)+' m²</b> · Wand netto: <b>'+fmt(g.wallNet)+' m²</b><br>Decke: <b>'+fmt(g.ceiling)+' m²</b> · Berechnungsfläche: <b>'+fmt(g.area)+' m²</b>';
   }
   function materialQuantity(m,g,area,waste){
     const id=m.id, factor=Number(m.factor)||0, reserve=1+waste/100;
     let q=area*factor*reserve;
     if(id==='board') q=ceil((area*g.layers*reserve)/Math.max(.01,g.boardArea));
-    if(id==='cw') q=ceil((num('bkWallLength')*100/(g.spacing||62.5))+1)*Math.max(1,num('bkWallCount'));
+    if(id==='cw') q=(ceil((num('bkWallLength')*100/(g.spacing||62.5))+1)+2*num('bkDoorCount')+2*num('bkWindowCount'))*Math.max(1,num('bkWallCount'));
     if(id==='uw') q=ceil(2*num('bkWallLength')*Math.max(1,num('bkWallCount'))/3);
     if(id==='brick'||id==='aac') q=ceil(area/Math.max(.0001,g.blockArea)*reserve);
     if(id==='screw') q=ceil(area*g.layers*factor*reserve);
@@ -41,7 +42,7 @@
       <div class="field"><label>Wandlänge je Wand (m)</label><input id="bkWallLength" type="number" min="0" step=".01" value="5"></div>
       <div class="field"><label>Wandhöhe (m)</label><input id="bkWallHeight" type="number" min="0" step=".01" value="2.6"></div>
       <div class="field"><label>Anzahl gleicher Wände</label><input id="bkWallCount" type="number" min="0" step="1" value="4"></div>
-      <div class="field"><label>Öffnungen gesamt (m²)</label><input id="bkOpeningArea" type="number" min="0" step=".01" value="2.1"></div>
+      <div class="field"><label>Anzahl Türen</label><input id="bkDoorCount" type="number" min="0" step="1" value="1"></div><div class="field"><label>Türbreite (m)</label><input id="bkDoorWidth" type="number" min="0" step=".01" value=".9"></div><div class="field"><label>Türhöhe (m)</label><input id="bkDoorHeight" type="number" min="0" step=".01" value="2.1"></div><div class="field"><label>Anzahl Fenster</label><input id="bkWindowCount" type="number" min="0" step="1" value="0"></div><div class="field"><label>Fensterbreite (m)</label><input id="bkWindowWidth" type="number" min="0" step=".01" value="1.2"></div><div class="field"><label>Fensterhöhe (m)</label><input id="bkWindowHeight" type="number" min="0" step=".01" value="1.2"></div>
       <div class="field"><label>Deckenlänge (m)</label><input id="bkCeilingLength" type="number" min="0" step=".01" value="5"></div>
       <div class="field"><label>Deckenbreite (m)</label><input id="bkCeilingWidth" type="number" min="0" step=".01" value="4"></div>
       <div class="field"><label>Gipskarton-Lagen</label><input id="bkBoardLayers" type="number" min="1" step="1" value="1"></div>
@@ -56,7 +57,7 @@
     const price=document.createElement('div'); price.id='bkPricePanel'; price.className='field full';
     price.innerHTML='<div style="border:1px solid #dfe7f4;border-radius:12px;padding:14px;margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:12px">LIVE-MATERIALPREISE</b><button type="button" class="btn secondary" id="bkFetchPrices">BAUHAUS-Preise suchen</button></div><div id="bkPriceStatus" class="subtle" style="margin-top:8px">Preisabfrage über API.SH. Der API-Schlüssel bleibt serverseitig in Vercel.</div><div id="bkPriceResults"></div></div>';
     form.appendChild(price);
-    ['bkMode','bkWallLength','bkWallHeight','bkWallCount','bkOpeningArea','bkCeilingLength','bkCeilingWidth','bkBoardLayers','bkStudSpacing','bkBoardWidth','bkBoardLength','bkBlockLength','bkBlockHeight'].forEach(id=>$(id).addEventListener('input',()=>{updateArea();window.calculate()}));
+    ['bkMode','bkWallLength','bkWallHeight','bkWallCount','bkDoorCount','bkDoorWidth','bkDoorHeight','bkWindowCount','bkWindowWidth','bkWindowHeight','bkCeilingLength','bkCeilingWidth','bkBoardLayers','bkStudSpacing','bkBoardWidth','bkBoardLength','bkBlockLength','bkBlockHeight'].forEach(id=>$(id).addEventListener('input',()=>{updateArea();window.calculate()}));
     $('bkFetchPrices').addEventListener('click',fetchPrices); updateArea(); window.calculate();
   }
   window.calculate=function(){
