@@ -1,5 +1,8 @@
 -- BauKlar DE PRO subscription enforcement.
 -- Review and apply to the connected Supabase project before enabling paid checkout.
+
+alter table public.subscriptions
+  add column if not exists cancel_at_period_end boolean not null default false;
 -- The Stripe webhook is the only application path that should write subscriptions.
 
 create or replace function public.enforce_bauklar_subscription()
