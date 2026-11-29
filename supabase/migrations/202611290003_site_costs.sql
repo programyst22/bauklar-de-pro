@@ -1,0 +1,1 @@
+alter table public.calculations add column if not exists site_costs_percent numeric not null default 0, add column if not exists site_costs numeric not null default 0;
