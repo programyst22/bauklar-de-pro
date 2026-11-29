@@ -1,6 +1,8 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),cfg=window.BAUKLAR_COST_CONFIG,engine=window.BauKlarCostEngine;
-const euro=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);\nlet lastMid=0;\nfunction animateTotal(target){const start=lastMid,delta=target-start,duration=260,t0=performance.now();function tick(now){const p=Math.min(1,(now-t0)/duration),e=1-Math.pow(1-p,3);$("houseMid").textContent=euro(start+delta*e);if(p<1)requestAnimationFrame(tick);else lastMid=target;}requestAnimationFrame(tick);}
+const euro=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+let lastMid=0;
+function animateTotal(target){const start=lastMid,delta=target-start,duration=260,t0=performance.now();function tick(now){const p=Math.min(1,(now-t0)/duration),e=1-Math.pow(1-p,3);$("houseMid").textContent=euro(start+delta*e);if(p<1)requestAnimationFrame(tick);else lastMid=target;}requestAnimationFrame(tick);}
 const fmt=n=>new Intl.NumberFormat("de-DE",{maximumFractionDigits:0}).format(n);
 const colors=["#b97936","#7d8794","#9dabb8","#d2a16a","#536b7d","#b8a18a","#66756d"];
 function input(){return {type:$("hcType").value,region:$("hcRegion").value,area:Number($("hcArea").value),quality:$("hcQuality").value,basement:$("hcBasement").checked,garage:$("hcGarage").checked};}
