@@ -11,33 +11,33 @@ trockenbau:[
 {id:'board',name:'Gipskartonplatte 12,5 mm, 2,0 m²',unit:'Platte',packSize:1,packUnit:'Platte',packName:'Platte',factor:1.05,price:8.99,query:'Gipskartonplatte 12,5 mm'},
 {id:'screw',name:'Schnellbauschrauben TN 25',unit:'Stück',packSize:1000,packUnit:'Packung',packName:'1.000er-Packung',factor:15,price:0.035,query:'Schnellbauschrauben TN 25'},
 {id:'filler',name:'Fugenspachtel für Gipskarton',unit:'kg',packSize:5,packUnit:'Sack',packName:'5-kg-Sack',factor:0.30,price:1.65,query:'Fugenspachtel Gipskarton 5 kg'},
-{id:'tape',name:'Fugenband',unit:'m',factor:1.2,price:0.12,query:'Fugenband Trockenbau'}
+{id:'tape',name:'Fugenband',unit:'m',packSize:90,packUnit:'Rolle',packName:'90-m-Rolle',factor:1.2,price:0.12,query:'Fugenband Trockenbau'}
 ]},
 {id:'brick',name:'Mauerwerk – Hochlochziegel + Mauermörtel',items:[
-{id:'brick',name:'Hochlochziegel (Format nach Wandplanung)',unit:'Stück',factor:16,price:1.45,query:'Hochlochziegel Mauerziegel'},
-{id:'mortar',name:'Mauermörtel / Zementmörtel',unit:'kg',factor:35,price:0.34,query:'Mauermörtel Zementmörtel 25 kg'},
-{id:'sand',name:'Mauersand (falls vor Ort gemischt)',unit:'kg',factor:0,price:0.06,query:'Mauersand 25 kg'}
+{id:'brick',name:'Hochlochziegel (Format nach Wandplanung)',unit:'Stück',packSize:1,packUnit:'Stück',packName:'Einzelziegel',factor:16,price:1.45,query:'Hochlochziegel Mauerziegel'},
+{id:'mortar',name:'Mauermörtel / Zementmörtel',unit:'kg',packSize:25,packUnit:'Sack',packName:'25-kg-Sack',factor:35,price:0.34,query:'Mauermörtel Zementmörtel 25 kg'},
+{id:'sand',name:'Mauersand (falls vor Ort gemischt)',unit:'kg',packSize:25,packUnit:'Sack',packName:'25-kg-Sack',factor:0,price:0.06,query:'Mauersand 25 kg'}
 ]},
 {id:'aac',name:'Mauerwerk – Porenbeton + Dünnbettmörtel',items:[
-{id:'aac',name:'Porenbeton-Planstein',unit:'Stück',factor:8,price:2.25,query:'Porenbeton Planstein 599 249'},
-{id:'thinmortar',name:'Porenbeton-Dünnbettmörtel',unit:'kg',factor:2.5,price:0.62,query:'Porenbeton Dünnbettmörtel 25 kg'}
+{id:'aac',name:'Porenbeton-Planstein',unit:'Stück',packSize:1,packUnit:'Stück',packName:'Planstein',factor:8,price:2.25,query:'Porenbeton Planstein 599 249'},
+{id:'thinmortar',name:'Porenbeton-Dünnbettmörtel',unit:'kg',packSize:25,packUnit:'Sack',packName:'25-kg-Sack',factor:2.5,price:0.62,query:'Porenbeton Dünnbettmörtel 25 kg'}
 ]}
 ],
 maler:[{id:'paint',name:'Wand-/Deckenanstrich',items:[
 {id:'primer',name:'Tiefgrund',unit:'Liter',packSize:5,packUnit:'Eimer',packName:'5-L-Eimer',factor:0.10,price:2.2,query:'Tiefgrund 5 Liter'},
 {id:'paint',name:'Innenfarbe weiß',unit:'Liter',packSize:10,packUnit:'Eimer',packName:'10-L-Eimer',factor:0.15,price:2.8,query:'Innenfarbe weiß 10 Liter'},
-{id:'tape',name:'Maler-Abdeckband',unit:'m',factor:0.2,price:0.08,query:'Maler Kreppband'}
+{id:'tape',name:'Maler-Abdeckband',unit:'m',packSize:50,packUnit:'Rolle',packName:'50-m-Rolle',factor:0.2,price:0.08,query:'Maler Kreppband'}
 ]}],
 spachtel:[{id:'q3',name:'Gipskarton spachteln – Q2/Q3',items:[
 {id:'filler',name:'Fugenspachtel / Flächenspachtel',unit:'kg',packSize:20,packUnit:'Sack',packName:'20-kg-Sack',factor:1.0,price:1.25,query:'Flächenspachtel Trockenbau 20 kg'},
-{id:'tape',name:'Fugenband',unit:'m',factor:1.1,price:0.12,query:'Fugenband Trockenbau'},
-{id:'abrasive',name:'Schleifgitter / Schleifpapier',unit:'Stück',factor:0.12,price:0.85,query:'Schleifgitter 225 mm'}
+{id:'tape',name:'Fugenband',unit:'m',packSize:90,packUnit:'Rolle',packName:'90-m-Rolle',factor:1.1,price:0.12,query:'Fugenband Trockenbau'},
+{id:'abrasive',name:'Schleifgitter / Schleifpapier',unit:'Stück',packSize:1,packUnit:'Stück',packName:'Einzelblatt',factor:0.12,price:0.85,query:'Schleifgitter 225 mm'}
 ]}],
 boden:[{id:'vinyl',name:'Vinylboden schwimmend verlegen',items:[
 {id:'vinyl',name:'Vinylboden / Designboden',unit:'m²',packSize:2.2,packUnit:'Paket',packName:'2,2-m²-Paket',factor:1.08,price:22,query:'Vinylboden Klick 5 mm'},
 {id:'underlay',name:'Trittschalldämmung',unit:'m²',packSize:10,packUnit:'Rolle',packName:'10-m²-Rolle',factor:1.05,price:2.5,query:'Trittschalldämmung Vinyl Boden'},
-{id:'skirting',name:'Sockelleiste',unit:'m',factor:0.18,price:3.2,query:'Sockelleiste weiß 60 mm'},
-{id:'profile',name:'Übergangsprofil',unit:'Stück',factor:0.03,price:12,query:'Übergangsprofil Boden'}
+{id:'skirting',name:'Sockelleiste',unit:'m',packSize:2.4,packUnit:'Stück',packName:'2,4-m-Leiste',factor:0.18,price:3.2,query:'Sockelleiste weiß 60 mm'},
+{id:'profile',name:'Übergangsprofil',unit:'Stück',packSize:1,packUnit:'Stück',packName:'Einzelprofil',factor:0.03,price:12,query:'Übergangsprofil Boden'}
 ]}]
 };
 let selectedMaterials=[];
@@ -45,7 +45,7 @@ function searchLinks(q){const s=encodeURIComponent(q);return {bauhaus:'https://w
 async function copySearchTerm(q){try{await navigator.clipboard.writeText(q);toast('Suchbegriff kopiert. In Preisnagel einfügen.')}catch(e){window.prompt('Suchbegriff kopieren:',q)}}
 function setMaterialSystem(){const trade=document.getElementById('trade').value,sys=materialSystems[trade]||[];const sel=document.getElementById('systemType');const current=sel.value;sel.innerHTML=sys.map(s=>'<option value="'+s.id+'">'+s.name+'</option>').join('');const chosen=sys.find(s=>s.id===current)||sys[0];if(chosen){sel.value=chosen.id;selectedMaterials=chosen.items.map(x=>({...x,enabled:true,customPrice:x.price}))}else selectedMaterials=[];renderMaterialList();calculate()}
 function changeSystem(){const trade=document.getElementById('trade').value,sys=materialSystems[trade]||[],chosen=sys.find(s=>s.id===document.getElementById('systemType').value);selectedMaterials=(chosen?.items||[]).map(x=>({...x,enabled:true,customPrice:x.price}));renderMaterialList();calculate()}
-function renderMaterialList(){const host=document.getElementById('materialList');if(!host)return;host.innerHTML=selectedMaterials.map((m,i)=>{const links=searchLinks(m.query);const rawQty=num('area')*m.factor*(1+num('waste')/100);const qty=Math.ceil((rawQty-Number.EPSILON*Math.max(1,Math.abs(rawQty)))*100)/100;const packSize=Number(m.packSize)>0?Number(m.packSize):1;const packs=Math.ceil(qty/packSize-1e-10);return '<div class="material-row"><div class="material-top"><div><div class="material-name">'+m.name+'</div><div class="material-meta">Verbrauch: '+m.factor+' '+m.unit+' / m² · Bedarf ca. '+qty.toLocaleString('de-DE')+' '+m.unit+(packSize>0?' · Einkauf: '+packs+' × '+(m.packName||m.packUnit||m.unit):'')+'</div></div><label class="material-check"><input type="checkbox" '+(m.enabled?'checked':'')+' onchange="toggleMaterial('+i+',this.checked)"> Einrechnen</label></div><div class="material-fields"><div><label>Preis pro '+m.unit+'</label><input type="number" min="0" step=".01" value="'+m.customPrice+'" onchange="setMaterialPrice('+i+',this.value)"></div><div><label>Bedarf (automatisch)</label><input value="'+qty.toLocaleString('de-DE')+' '+m.unit+'" disabled></div></div><div class="material-links"><a href="'+links.bauhaus+'" target="_blank" rel="noopener">BAUHAUS ↗</a><a href="'+links.hornbach+'" target="_blank" rel="noopener">HORNBACH ↗</a><a href="'+links.obi+'" target="_blank" rel="noopener">OBI ↗</a><a href="'+links.idealo+'" target="_blank" rel="noopener">Idealo ↗</a><a href="'+links.preisnagel+'" target="_blank" rel="noopener" onclick="copySearchTerm(\''+m.query.replace(/'/g,"\\'")+'\')">Preisnagel ↗</a><a href="#" onclick="copySearchTerm(\''+m.query.replace(/'/g,"\\'")+'\');return false">Suchbegriff kopieren</a></div></div>'}).join('');}
+function renderMaterialList(){const host=document.getElementById('materialList');if(!host)return;host.innerHTML=selectedMaterials.map((m,i)=>{const links=searchLinks(m.query);const rawQty=num('area')*m.factor*(1+num('waste')/100);const qty=Math.ceil((rawQty-Number.EPSILON*Math.max(1,Math.abs(rawQty)))*100)/100;const packSize=Number(m.packSize)>0?Number(m.packSize):0;const packs=Math.ceil(qty/packSize-1e-10);return '<div class="material-row"><div class="material-top"><div><div class="material-name">'+m.name+'</div><div class="material-meta">Verbrauch: '+m.factor+' '+m.unit+' / m² · Bedarf ca. '+qty.toLocaleString('de-DE')+' '+m.unit+(packSize>0?' · Einkauf: '+packs+' × '+(m.packName||m.packUnit||m.unit):'')+'</div></div><label class="material-check"><input type="checkbox" '+(m.enabled?'checked':'')+' onchange="toggleMaterial('+i+',this.checked)"> Einrechnen</label></div><div class="material-fields"><div><label>Preis pro '+m.unit+'</label><input type="number" min="0" step=".01" value="'+m.customPrice+'" onchange="setMaterialPrice('+i+',this.value)"></div><div><label>Bedarf (automatisch)</label><input value="'+qty.toLocaleString('de-DE')+' '+m.unit+'" disabled></div></div><div class="material-links"><a href="'+links.bauhaus+'" target="_blank" rel="noopener">BAUHAUS ↗</a><a href="'+links.hornbach+'" target="_blank" rel="noopener">HORNBACH ↗</a><a href="'+links.obi+'" target="_blank" rel="noopener">OBI ↗</a><a href="'+links.idealo+'" target="_blank" rel="noopener">Idealo ↗</a><a href="'+links.preisnagel+'" target="_blank" rel="noopener" onclick="copySearchTerm(\''+m.query.replace(/'/g,"\\'")+'\')">Preisnagel ↗</a><a href="#" onclick="copySearchTerm(\''+m.query.replace(/'/g,"\\'")+'\');return false">Suchbegriff kopieren</a></div></div>'}).join('');}
 function toggleMaterial(i,v){selectedMaterials[i].enabled=v;calculate()}
 function setMaterialPrice(i,v){selectedMaterials[i].customPrice=Math.max(0,Number(v)||0);calculate()}
 
