@@ -6,7 +6,7 @@ create or replace function public.enforce_bauklar_subscription()
 returns trigger
 language plpgsql
 security invoker
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_plan text;
@@ -24,18 +24,20 @@ begin
             detail = 'Choose and activate a BauKlar DE PRO subscription to save projects and calculations.';
   end if;
 
-  if tg_table_name = 'projects' and new.status = 'active' and v_plan = 'start' then
-    select count(*)::integer
-      into v_active_projects
-    from public.projects
-    where user_id = new.user_id
-      and status = 'active'
-      and id <> new.id;
+  if tg_table_name = 'projects' then
+    if new.status = 'active' and v_plan = 'start' then
+      select count(*)::integer
+        into v_active_projects
+      from public.projects
+      where user_id = new.user_id
+        and status = 'active'
+        and id <> new.id;
 
-    if v_active_projects >= 3 then
-      raise exception 'START_PROJECT_LIMIT'
-        using errcode = 'P0001',
-              detail = 'START includes up to 3 active projects. Upgrade to PRO for unlimited projects.';
+      if v_active_projects >= 3 then
+        raise exception 'START_PROJECT_LIMIT'
+          using errcode = 'P0001',
+                detail = 'START includes up to 3 active projects. Upgrade to PRO for unlimited projects.';
+      end if;
     end if;
   end if;
 
