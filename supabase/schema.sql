@@ -38,6 +38,7 @@ create table if not exists public.calculations (
   overhead_percent numeric not null default 0,
   target_margin_percent numeric not null default 0,
   material_quantity numeric not null default 0,
+  materials jsonb not null default '[]'::jsonb,
   material_cost numeric not null default 0,
   labor_hours numeric not null default 0,
   labor_cost numeric not null default 0,
@@ -62,6 +63,8 @@ create table if not exists public.subscriptions (
 
 create index if not exists projects_user_id_idx on public.projects(user_id);
 create index if not exists calculations_user_id_idx on public.calculations(user_id);
+alter table public.calculations add column if not exists materials jsonb not null default '[]'::jsonb;
+
 create index if not exists calculations_project_id_idx on public.calculations(project_id);
 create index if not exists subscriptions_user_id_idx on public.subscriptions(user_id);
 
