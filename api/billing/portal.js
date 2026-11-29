@@ -1,4 +1,4 @@
-const { requireUser, getOwnSubscription } = require("../_lib/auth");
+const { requireUser, getOwnSubscription } = require("../../lib/billing-auth");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
