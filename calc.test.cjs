@@ -30,3 +30,27 @@ test("masonry material systems calculate brick and mortar independently",()=>{
   expect(result.materials.find(m=>m.id==="brick").quantity).toBe(440);
   expect(result.materials.find(m=>m.id==="mortar").quantity).toBe(962.5);
 });
+
+
+describe("packaging and procurement quantities",()=>{
+  test("rounds material quantities up to full packages and prices purchased quantity",()=>{
+    const r=calculate({...base,area:10,waste:0,materials:[{id:"filler",name:"Flächenspachtel",unit:"kg",factor:1.2,customPrice:1.5,packSize:20,packUnit:"Sack",packName:"20-kg-Sack",enabled:true}]});
+    expect(r.valid).toBe(true);
+    expect(r.materials[0].quantity).toBe(12);
+    expect(r.materials[0].purchaseQuantity).toBe(1);
+    expect(r.materials[0].purchasedQuantity).toBe(20);
+    expect(r.materials[0].lineTotal).toBe(30);
+  });
+  test("does not add an extra package when requirement is an exact multiple",()=>{
+    const r=calculate({...base,area:20,waste:0,materials:[{id:"paint",name:"Farbe",unit:"Liter",factor:1,customPrice:2,packSize:10,packUnit:"Eimer",enabled:true}]});
+    expect(r.materials[0].purchaseQuantity).toBe(2);
+    expect(r.materials[0].purchasedQuantity).toBe(20);
+    expect(r.materials[0].lineTotal).toBe(40);
+  });
+  test("keeps per-unit purchasing for materials without package metadata",()=>{
+    const r=calculate({...base,area:2,waste:0,materials:[{id:"tape",name:"Band",unit:"m",factor:3,customPrice:1,enabled:true}]});
+    expect(r.materials[0].purchaseQuantity).toBe(6);
+    expect(r.materials[0].purchasedQuantity).toBe(6);
+    expect(r.materials[0].lineTotal).toBe(6);
+  });
+});
