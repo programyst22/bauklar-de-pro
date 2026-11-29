@@ -39,3 +39,11 @@ The current interface is German. The account selector contains a Russian placeho
 
 ## Important calculation note
 Material consumption and productivity values are editable starting estimates, not guaranteed norms. Verify them against manufacturer technical data, substrate, site conditions and your own measured productivity. Offer prices are planning calculations, not tax advice or a legally reviewed quotation. The app is not accounting or tax software.
+
+
+## v1.1 — geometry and live pricing
+- `bauklar-v11.js` adds wall/ceiling takeoff, opening deductions, drywall layer count, stud spacing, board dimensions, block dimensions and editable package sizes.
+- `api/prices.js` proxies BAUHAUS product search through API.SH. Set `APISH_API_KEY` as a Vercel environment variable; never expose the provider key in browser code.
+- Price search is optional. Manual prices remain usable if the provider is unavailable.
+- Retailer coverage in this release: BAUHAUS through API.SH. HORNBACH/OBI have no verified public official product-price API in this implementation. Trade wholesalers can later be added via IDS Connect, BMEcat or DATANORM with partner credentials/catalog data.
+- Quantity calculations are planning estimates, not engineering design. Validate profiles, fasteners, mortar consumption and block selection against the chosen manufacturer's system sheets and applicable standards.
