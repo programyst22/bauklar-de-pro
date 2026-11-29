@@ -90,4 +90,5 @@ function toggleLang(){document.getElementById('accountLang').value=lang==='de'?'
 async function signOut(){await sb.auth.signOut();user=null;document.getElementById('app').style.display='none';document.getElementById('auth').style.display='grid';toast('Du wurdest abgemeldet.')}
 document.getElementById('trade').addEventListener('change',setDefaults);setMaterialSystem();
 sb.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;initApp()}});sb.auth.onAuthStateChange((_event,session)=>{if(session&&!user){user=session.user;initApp()}});
-</script></body></html>
+</script><script src="/bauklar-v11.js"></script>
+</body></html>

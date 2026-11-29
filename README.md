@@ -39,3 +39,13 @@ The current interface is German. The account selector contains a Russian placeho
 
 ## Important calculation note
 Material consumption and productivity values are editable starting estimates, not guaranteed norms. Verify them against manufacturer technical data, substrate, site conditions and your own measured productivity. Offer prices are planning calculations, not tax advice or a legally reviewed quotation. The app is not accounting or tax software.
+
+
+
+## v1.2 — measured quantities and multi-retailer prices
+- Wall and ceiling takeoff separated; door and window areas deducted using count and dimensions.
+- Drywall sheet count uses layer count and board dimensions; CW and UW profile quantities are estimates from entered wall length and spacing.
+- Masonry block count uses the selected block face dimensions and wall area.
+- Material package content is editable; purchases round up to full packs. Shop prices are item prices; verify the exact package content and adjust the package-size field before accepting the estimate.
+- Server-side price proxy supports BAUHAUS via API.SH (`APISH_API_KEY`) and HORNBACH/OBI via Scrappa (`SCRAPPA_API_KEY`). Set keys in Vercel Environment Variables. Each retailer may be independently unavailable; offers do not guarantee local stock or final delivered price.
+- Verify consumption and system quantities against manufacturer technical data, actual site measurements, local availability and applicable standards.
