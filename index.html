@@ -5,6 +5,78 @@
 @media(max-width:1050px){.main{padding:25px 23px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.calc-layout{grid-template-columns:1fr 300px}}
 @media(max-width:700px){.sidebar{display:none}.main{margin:0;width:100%;padding:19px 15px 100px}.top{margin-bottom:19px}.top h1{font-size:22px}.topright .lang{padding:8px}.stats{gap:9px}.stat{padding:13px}.statvalue{font-size:21px}.columns,.calc-layout{grid-template-columns:1fr}.tradegrid{gap:10px}.tradecard{padding:13px}.panel{padding:16px}.result{position:static}.formgrid{gap:10px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.mobilebar button{border:0;background:transparent;color:#8994a7;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button.active{color:var(--blue);font-weight:800}.mobilebar span{font-size:18px}.toolbar .btn{flex:1}.formgrid .field input{font-size:16px}}
 .plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.plan-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;min-width:0}.plan-card.featured{border-color:#2764e8;box-shadow:0 6px 20px #2764e814}.plan-card h3{margin:0;font-size:13px}.plan-price{font-size:22px;font-weight:800;letter-spacing:-.7px;margin:9px 0 2px}.plan-card ul{padding-left:16px;margin:10px 0;min-height:110px}.plan-card li{font-size:10px;line-height:1.55;margin:5px 0;color:#526078}.plan-card .btn{width:100%;padding:9px 7px;font-size:10px}.billing-note{font-size:10px;line-height:1.6;color:var(--muted);margin-top:12px}.plan-status{padding:10px;border-radius:10px;background:#f0f5ff;font-size:11px;line-height:1.6;margin:10px 0}@media(max-width:850px){.plans-grid{grid-template-columns:1fr}}@media(min-width:851px) and (max-width:1100px){.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* BauKlar DE PRO — warm, energetic mobile-first visual refresh */
+:root{--navy:#17243a;--navy2:#263b59;--blue:#168cf0;--cyan:#62c8ff;--ink:#17243a;--muted:#758198;--line:#f0e7df;--bg:#fff8f1;--white:#fff;--green:#159b76;--coral:#ff6b57;--coral2:#ff8b67;--shadow:0 12px 30px rgba(77,54,39,.085)}
+body{background:radial-gradient(ellipse at 92% 0%,#ffe8dc 0,transparent 34%),var(--bg);color:var(--ink)}
+.sidebar{background:#fffdfa;color:var(--ink);border-right:1px solid #f1e7df;box-shadow:8px 0 30px #4d36200a}
+.brandmark{border-radius:15px;background:linear-gradient(145deg,var(--coral),#ff9b72);color:#fff;box-shadow:0 7px 16px #ff6b5738}
+.brand strong{color:var(--ink)}.brand small{color:#9a8b83}
+.navlabel{color:#b09a8d}.nav button{color:#7d7a80;border-radius:14px;padding:13px 12px}
+.nav button.active,.nav button:hover{background:#fff0e9;color:#f05c4b}
+.nav .ico{width:24px;font-size:19px}
+.sidefoot{border-color:#f0e7df;color:#9a8b83}
+.main{padding-top:32px}
+.top{margin-bottom:25px}.top h1{font-size:30px;font-weight:800;letter-spacing:-1.2px}
+.eyebrow{color:#b17d6d;letter-spacing:1.5px}
+.lang,.avatar{border:0;background:#fff;box-shadow:0 5px 16px #513b2b0d;border-radius:14px}
+.avatar{background:#ffe5dc;color:#e95749;font-weight:900}
+.btn{background:linear-gradient(135deg,var(--coral),var(--coral2));border-radius:14px;box-shadow:0 7px 17px #ff6b5735;padding:12px 17px}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid #f0e5dc;box-shadow:0 4px 12px #513b2b08}
+.btn.dark{background:var(--navy)}
+.stat,.panel,.tradecard,.plan-card{border:1px solid #f4ece5;border-radius:22px;box-shadow:var(--shadow)}
+.stat{padding:20px;background:linear-gradient(150deg,#fff 0%,#fffdfa 100%)}
+.stathead{color:#817d83;font-size:12px}.staticon{width:40px;height:40px;border-radius:14px;background:#ffe8df;color:var(--coral);font-size:18px}
+.stat:nth-child(2) .staticon{background:#e5f3ff;color:var(--blue)}.stat:nth-child(3) .staticon{background:#fff1d9;color:#e6a02e}.stat:nth-child(4) .staticon{background:#e6f7f0;color:#159b76}
+.statvalue{font-size:29px;margin:12px 0 4px;letter-spacing:-1.2px}
+.panel{padding:23px;background:rgba(255,255,255,.94)}
+.panel h2{font-size:17px;font-weight:800;letter-spacing:-.3px}.panelhead{margin-bottom:20px}
+.tradegrid{gap:13px}.tradecard{padding:19px;background:linear-gradient(145deg,#fff,#fffaf7);border-color:#f2e8e1;border-radius:19px}
+.tradecard:hover{border-color:#ffb6a5;transform:translateY(-3px);box-shadow:0 14px 28px #ff76551c}
+.tradeicon{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#ffe4db,#fff1eb);color:var(--coral);font-size:25px;box-shadow:inset 0 1px #fff;margin-bottom:14px}
+.tradecard:nth-child(2) .tradeicon{background:linear-gradient(145deg,#dff1ff,#eff8ff);color:var(--blue)}
+.tradecard:nth-child(3) .tradeicon{background:linear-gradient(145deg,#fff0cf,#fff8e9);color:#d99520}
+.tradecard:nth-child(4) .tradeicon{background:linear-gradient(145deg,#e1f6ed,#f2fbf6);color:#159b76}
+.tradecard b{font-size:14px}.tradecard span{font-size:11px}
+.pill{background:#e8f4ff;color:#1683dc;border-radius:30px;padding:7px 11px;letter-spacing:.3px}
+.rowitem{border-color:#f3ebe4}.empty{padding:34px 14px}
+.calc-layout{gap:19px}.field label{color:#726d72;font-size:11px}
+.field input,.field select{border:1px solid #eee4dc;border-radius:13px;background:#fffdfa;padding:12px 13px}
+.field input:focus,.field select:focus{border-color:#ff9b87;box-shadow:0 0 0 4px #ff76551c}
+.result{background:linear-gradient(145deg,#ff6956,#ff9169);border-radius:23px;box-shadow:0 15px 32px #ff76552e;padding:23px}
+.result .eyebrow{color:#ffe0d8}.resultbig{font-size:34px}.resultline{border-color:#ffffff30;color:#fff0eb}.resultline b{color:#fff}
+.result .btn{background:#fff;color:#ed604f;box-shadow:none}.result .hint{background:#ffffff20!important;color:#fff!important}
+.hint{background:#fff2eb;color:#8e6559;border-radius:13px}
+.material-row{border:1px solid #f0e7df;border-radius:15px;background:#fffdfa;padding:14px}
+.material-fields input{border-radius:10px}
+.material-links a{color:#168cf0}
+.authwrap{background:radial-gradient(circle at 85% 10%,#ffe2d6 0,transparent 34%),#fff8f1}
+.authcard{border:1px solid #f3e7df;border-radius:26px;box-shadow:0 22px 65px #513b2b14;padding:32px}
+.authcard .brandmark{background:linear-gradient(145deg,var(--coral),#ff9b72)}
+.authcard .btn{margin-top:4px}
+.plans-grid{gap:13px}.plan-card{border-radius:18px;padding:17px;background:#fffdfa}
+.plan-card.featured{border:2px solid var(--coral);box-shadow:0 10px 24px #ff76551c}
+.plan-card .btn{border-radius:12px}
+.plan-price{color:var(--coral)}
+.mobilebar{background:rgba(255,253,250,.96);backdrop-filter:blur(16px);border-top:1px solid #f0e6df;box-shadow:0 -8px 28px #513b2b0b;padding-top:10px}
+.mobilebar button{font-size:10px;color:#8b8990;min-width:60px}
+.mobilebar button.active{color:var(--coral)}
+.mobilebar span{font-size:21px}
+.toast{border-radius:15px;background:#17243a}
+@media(max-width:700px){
+ body{background:var(--bg)}
+ .main{padding:18px 14px calc(105px + env(safe-area-inset-bottom))}
+ .top{align-items:flex-start}.top h1{font-size:25px}
+ .stats{gap:10px}.stat{padding:14px;border-radius:19px}.statvalue{font-size:24px}
+ .stathead{font-size:10px;gap:5px}.staticon{width:34px;height:34px;border-radius:12px}
+ .panel{padding:17px;border-radius:21px}.panelhead{align-items:flex-start}
+ .tradegrid{gap:10px}.tradecard{padding:15px;border-radius:18px}
+ .tradeicon{width:48px;height:48px;border-radius:16px}
+ .calc-layout{gap:13px}.result{border-radius:21px}
+ .mobilebar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .plans-grid{grid-template-columns:1fr}
+}
+
 </style></head><body>
 <div id="auth" class="authwrap"><div class="authcard"><div class="brand"><div class="brandmark">B</div><div><strong>BauKlar <span style="color:#2764e8">DE PRO</span></strong><small>HANDWERK. KLAR KALKULIERT.</small></div></div><div class="eyebrow">DIGITALER BAU-ASSISTENT</div><h1 id="authTitle">Willkommen zurück</h1><p id="authText">Melde dich an und verwalte deine Projekte und Kalkulationen an einem Ort.</p><div class="field"><label>E-Mail</label><input id="email" type="email" placeholder="name@firma.de" autocomplete="email"></div><div class="field"><label>Passwort</label><input id="password" type="password" placeholder="Mindestens 8 Zeichen" autocomplete="current-password"></div><button class="btn" id="authBtn" onclick="authSubmit()">Anmelden</button><div class="authnote"><span id="authSwitchText">Noch kein Konto?</span> <a href="#" onclick="toggleAuth();return false" id="authSwitch">Konto erstellen</a><br><br>Mit der Registrierung akzeptierst du die Nutzungsbedingungen und Datenschutzhinweise.</div></div></div>
 <div class="shell" id="app" style="display:none"><aside class="sidebar"><div class="brand"><div class="brandmark">B</div><div><strong>BauKlar <span style="color:#66c9ef">DE PRO</span></strong><small>HANDWERK. KLAR KALKULIERT.</small></div></div><div class="navlabel">ARBEITSBEREICH</div><nav class="nav"><button class="active" data-view="dashboard" onclick="go('dashboard')"><span class="ico">⌂</span>Dashboard</button><button data-view="projects" onclick="go('projects')"><span class="ico">▤</span>Meine Projekte</button><button data-view="calculator" onclick="go('calculator')"><span class="ico">∑</span>Kalkulator</button><button data-view="history" onclick="go('history')"><span class="ico">◷</span>Kalkulationen</button></nav><div class="navlabel" style="margin-top:20px">KONTO</div><nav class="nav"><button data-view="account" onclick="go('account')"><span class="ico">⚙</span>Einstellungen</button></nav><div class="sidefoot">BauKlar DE PRO · MVP<br>Für Maler, Trockenbau, Spachtel & Boden.</div></aside>
