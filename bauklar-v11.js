@@ -9,14 +9,16 @@
   const originalCalculate = window.calculate;
   function geometry(){
     const mode=$('bkMode')?.value||'manual';
-    const wallGross=num('bkWallLength')*num('bkWallHeight')*num('bkWallCount');
-    const openings=num('bkDoorCount')*num('bkDoorWidth')*num('bkDoorHeight')+num('bkWindowCount')*num('bkWindowWidth')*num('bkWindowHeight');
+    const wallLength=num('bkWallLength'),wallHeight=num('bkWallHeight'),wallCount=num('bkWallCount');
+    const doorCount=num('bkDoorCount'),windowCount=num('bkWindowCount');
+    const wallGross=wallLength*wallHeight*wallCount;
+    const openings=doorCount*num('bkDoorWidth')*num('bkDoorHeight')+windowCount*num('bkWindowWidth')*num('bkWindowHeight');
     const wallNet=Math.max(0,wallGross-openings);
     const ceiling=num('bkCeilingLength')*num('bkCeilingWidth');
     const walls=mode==='walls'||mode==='wallsCeiling'?wallNet:0;
     const ceilArea=mode==='ceiling'||mode==='wallsCeiling'?ceiling:0;
     const area=mode==='manual'?num('area'):walls+ceilArea;
-    return {mode,wallGross,openings,wallNet,ceiling,walls,ceilArea,area,layers:Math.max(1,num('bkBoardLayers',1)),spacing:num('bkStudSpacing',62.5),boardArea:num('bkBoardWidth',1.2)*num('bkBoardLength',2),blockArea:(num('bkBlockLength',49.8)/100)*(num('bkBlockHeight',24.9)/100)};
+    return {mode,wallLength,wallHeight,wallCount,doorCount,windowCount,wallGross,openings,wallNet,ceiling,walls,ceilArea,area,layers:Math.max(1,num('bkBoardLayers',1)),spacing:num('bkStudSpacing',62.5),boardArea:num('bkBoardWidth',1.2)*num('bkBoardLength',2),blockArea:(num('bkBlockLength',49.8)/100)*(num('bkBlockHeight',24.9)/100)};
   }
   function updateArea(){
     const g=geometry(); if(g.mode!=='manual' && $('area')) $('area').value=fmt(g.area);
@@ -26,9 +28,9 @@
     const id=m.id, factor=Number(m.factor)||0, reserve=1+waste/100;
     let q=area*factor*reserve;
     if(id==='board') q=ceil((area*g.layers*reserve)/Math.max(.01,g.boardArea));
-    if(id==='cw') q=(ceil((num('bkWallLength')*100/(g.spacing||62.5))+1)+2*num('bkDoorCount')+2*num('bkWindowCount'))*Math.max(1,num('bkWallCount'));
-    if(id==='uw') q=ceil(2*num('bkWallLength')*Math.max(1,num('bkWallCount'))/3);
-    if(id==='brick'||id==='aac') q=ceil(area/Math.max(.0001,g.blockArea)*reserve);
+    if(id==='cw') q=(ceil((g.wallLength*100/(g.spacing||62.5))+1)+2*(g.doorCount+g.windowCount))*g.wallCount;
+    if(id==='uw') q=ceil(2*g.wallLength*g.wallCount/3);
+    if(id==='brick'||id==='aac') q=ceil((g.mode==='manual'?area:g.walls)/Math.max(.0001,g.blockArea)*reserve);
     if(id==='screw') q=ceil(area*g.layers*factor*reserve);
     return Math.max(0,q);
   }
@@ -55,7 +57,7 @@
       <div style="font-size:10px;color:#7a879b;margin-top:7px">Öffnungen werden von der Wandfläche abgezogen. Platten, Profile und Blöcke werden nach den eingegebenen Abmessungen berechnet. Hersteller-Systemvorgaben und statische Planung haben Vorrang.</div></div>`;
     form.insertBefore(wrap,form.children[1]||null);
     const price=document.createElement('div'); price.id='bkPricePanel'; price.className='field full';
-    price.innerHTML='<div style="border:1px solid #dfe7f4;border-radius:12px;padding:14px;margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:12px">LIVE-MATERIALPREISE</b><button type="button" class="btn secondary" id="bkFetchPrices">BAUHAUS-Preise suchen</button></div><div id="bkPriceStatus" class="subtle" style="margin-top:8px">Preisabfrage über API.SH. Der API-Schlüssel bleibt serverseitig in Vercel.</div><div id="bkPriceResults"></div></div>';
+    price.innerHTML='<div style="border:1px solid #dfe7f4;border-radius:12px;padding:14px;margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:12px">PREISVERGLEICH</b><select id="bkStore"><option value="all">Alle Shops</option><option value="bauhaus">BAUHAUS</option><option value="hornbach">HORNBACH</option><option value="obi">OBI</option></select><button type="button" class="btn secondary" id="bkFetchPrices">Preise vergleichen</button></div><div id="bkPriceStatus" class="subtle" style="margin-top:8px">Preisabfrage über API.SH. Der API-Schlüssel bleibt serverseitig in Vercel.</div><div id="bkPriceResults"></div></div>';
     form.appendChild(price);
     ['bkMode','bkWallLength','bkWallHeight','bkWallCount','bkDoorCount','bkDoorWidth','bkDoorHeight','bkWindowCount','bkWindowWidth','bkWindowHeight','bkCeilingLength','bkCeilingWidth','bkBoardLayers','bkStudSpacing','bkBoardWidth','bkBoardLength','bkBlockLength','bkBlockHeight'].forEach(id=>$(id).addEventListener('input',()=>{updateArea();window.calculate()}));
     $('bkFetchPrices').addEventListener('click',fetchPrices); updateArea(); window.calculate();
@@ -88,16 +90,20 @@
     });
   };
   async function fetchPrices(){
-    const status=$('bkPriceStatus'),out=$('bkPriceResults'),btn=$('bkFetchPrices');btn.disabled=true;status.textContent='Suche aktuelle Produktangebote …';out.innerHTML='';
+    const status=$('bkPriceStatus'),out=$('bkPriceResults'),btn=$('bkFetchPrices'),store=$('bkStore')?.value||'all';
+    btn.disabled=true;status.textContent='Поиск предложений…';out.innerHTML='';
     try{
       const items=selectedMaterials.filter(m=>m.enabled).slice(0,8);
-      const results=await Promise.all(items.map(async m=>{const r=await fetch('/api/prices?provider=bauhaus&q='+encodeURIComponent(m.query||m.name));if(!r.ok)throw new Error('Preisdienst HTTP '+r.status);return {material:m,data:await r.json()}}));
+      const results=await Promise.all(items.map(async m=>{const r=await fetch('/api/prices?store='+encodeURIComponent(store)+'&q='+encodeURIComponent(m.query||m.name));const data=await r.json();if(!r.ok)throw new Error(data.error||('HTTP '+r.status));return {material:m,data};}));
       let html='';
-      for(const {material:m,data} of results){const p=data.items?.[0];if(p){m.shopPrice=Number(p.price)||null;m.shopUrl=p.url||null;m.shopName=p.name||m.name;html+='<div style="padding:9px 0;border-top:1px solid #e7ebf2;font-size:11px"><b>'+esc(m.name)+'</b><br>'+esc(p.name)+' · <b>'+money(p.price)+'</b> / '+esc(p.unit||'Einheit')+'<br><a href="'+esc(p.url||'#')+'" target="_blank" rel="noopener">Produkt bei BAUHAUS öffnen ↗</a> <button type="button" class="btn secondary" style="padding:5px 8px;margin-left:6px" data-price-id="'+esc(m.id)+'" data-price="'+Number(p.price||0)+'">Preis übernehmen</button></div>'}else html+='<div style="padding:8px 0;border-top:1px solid #e7ebf2;font-size:11px">'+esc(m.name)+': kein passender Artikel gefunden.</div>'}
+      for(const entry of results){const m=entry.material,offers=(entry.data.offers||[]).filter(p=>Number(p.price)>0).sort((a,b)=>a.price-b.price);if(!offers.length){html+='<div style="padding:8px 0;border-top:1px solid #e7ebf2;font-size:11px"><b>'+esc(m.name)+'</b>: '+esc((entry.data.errors||[]).map(e=>e.store+': '+e.message).join('; ')||'Нет совпадений')+'</div>';continue;}
+        html+='<div style="padding:10px 0;border-top:1px solid #e7ebf2;font-size:11px"><b>'+esc(m.name)+'</b>';
+        for(const p of offers){const pack=1;html+='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed #edf0f5"><div><b>'+esc(p.store)+'</b> · '+esc(p.name)+'<br><b>'+money(p.price)+'</b> / '+esc(p.unit||'Packung')+'<br><a href="'+esc(p.url||'#')+'" target="_blank" rel="noopener">Artikel öffnen ↗</a></div><button type="button" class="btn secondary" data-material="'+esc(m.id)+'" data-price="'+Number(p.price)+'" data-url="'+esc(p.url||'')+'" style="padding:7px 9px">Preis übernehmen</button></div>';}
+        html+='</div>';}
       out.innerHTML=html||'Keine aktivierten Materialien.';
-      out.querySelectorAll('[data-price-id]').forEach(b=>b.addEventListener('click',()=>{const m=selectedMaterials.find(x=>x.id===b.dataset.priceId);if(m){m.customPrice=Number(b.dataset.price);window.renderMaterialList();window.calculate();status.textContent='Shoppreis übernommen. Gebindegröße und Verkaufseinheit bitte prüfen.'}}));
-      status.textContent='Preisabfrage abgeschlossen. Momentaufnahme; Versand, PLZ-Verfügbarkeit und Händlerkonditionen können abweichen.';
-    }catch(e){status.textContent='Preise nicht geladen: '+e.message+'. Manuelle Preise bleiben verfügbar.'}finally{btn.disabled=false}
+      out.querySelectorAll('[data-material]').forEach(b=>b.addEventListener('click',()=>{const m=selectedMaterials.find(x=>x.id===b.dataset.material);if(!m)return;m.customPrice=Number(b.dataset.price);m.shopUrl=b.dataset.url;window.renderMaterialList();window.calculate();status.textContent='Preis übernommen. Preis bezieht sich auf den gefundenen Artikel; Gebindegröße bitte prüfen.';}));
+      status.textContent='Vergleich abgeschlossen. Preise sind Momentaufnahmen; Versand, PLZ-Verfügbarkeit und Abholung können abweichen.';
+    }catch(e){status.textContent='Preisvergleich не выполнен: '+e.message+'. Ручные цены доступны.';}finally{btn.disabled=false;}
   }
   const oldSave=window.saveCalc;
   window.saveCalc=async function(){if(window.calcResult?.geometry?.mode!=='manual'){const g=window.calcResult.geometry;$('notes').value=[$('notes').value,'AUFMASS v1.1: '+JSON.stringify(g)].filter(Boolean).join(' | ')}return oldSave()};
