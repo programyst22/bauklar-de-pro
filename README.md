@@ -33,7 +33,7 @@ Mobile-first web app for small finishing-trade businesses in Germany.
 The GitHub repository `programyst22/bauklar-de-pro` is connected to Vercel project `bauklar-de-pro-app`. Pushes to `main` trigger production deployments.
 
 ## Language status
-The interface supports German and Russian, with the selected language remembered on the device. Some provider, legal and billing messages may still be returned in German by external services.
+The interface defaults to Russian and includes a German language option. Static labels, calculator fields, material-system names, pricing UI, account and subscription messages are localized; the selected language is remembered on the device. Official retailer product titles and external provider error details may remain in their original language so users can identify the exact purchasable item and source.
 
 ## Security
 - Browser code uses only the Supabase publishable key.
