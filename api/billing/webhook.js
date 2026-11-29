@@ -55,7 +55,7 @@ async function syncSubscription(subscription, fallbackUserId) {
     : subscription.status === "past_due" || subscription.status === "unpaid" ? "past_due"
     : subscription.status === "canceled" || subscription.status === "incomplete_expired" ? "canceled"
     : "inactive";
-  const plan = status === "canceled" ? "free" : (subscription.metadata?.plan || pricePlan || "free");
+  const plan = status === "canceled" ? "free" : (pricePlan || subscription.metadata?.plan || "free");
   const row = {
     user_id: userId,
     plan,
