@@ -1,27 +1,11 @@
-// Secure Vercel serverless proxy for BAUHAUS product search via API.SH.
-// Configure APISH_API_KEY in Vercel for Production, Preview and Development.
-module.exports = async function handler(req, res) {
-  res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=3600');
-  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
-  const q = String(req.query.q || '').trim().slice(0, 120);
-  const provider = String(req.query.provider || 'bauhaus');
-  if (!q) return res.status(400).json({ error: 'Missing q parameter' });
-  if (provider !== 'bauhaus') return res.status(400).json({ error: 'Unsupported provider' });
-  if (!process.env.APISH_API_KEY) return res.status(503).json({ error: 'Pricing API is not configured. Add APISH_API_KEY in Vercel.' });
-  try {
-    const url = new URL('https://api.api.sh/bauhaus/v1/search');
-    url.searchParams.set('q', q);
-    url.searchParams.set('count', '5');
-    const upstream = await fetch(url, { headers: { 'x-api-key': process.env.APISH_API_KEY }, signal: AbortSignal.timeout(12000) });
-    if (!upstream.ok) return res.status(upstream.status === 429 ? 503 : 502).json({ error: 'Price provider request failed', providerStatus: upstream.status });
-    const payload = await upstream.json();
-    const items = (payload.items || []).slice(0,5).map(p => ({
-      id: String(p.id || ''), name: String(p.name || ''), brand: String(p.brand || ''),
-      price: Number(p.price) || 0, currency: p.currency || 'EUR', unit: String(p.unit || ''),
-      url: String(p.url || ''), image: String(p.image || ''), priceValidity: p.price_validity || null
-    }));
-    return res.status(200).json({ provider: 'BAUHAUS', query: q, fetchedAt: new Date().toISOString(), items });
-  } catch (error) {
-    return res.status(502).json({ error: 'Could not reach price provider' });
-  }
+module.exports = async function handler(req,res) {
+ res.setHeader('Cache-Control','s-maxage=600, stale-while-revalidate=1800');
+ if(req.method!=='GET') return res.status(405).json({error:'Method not allowed'});
+ const q=String(req.query.q||'').trim().slice(0,120), store=String(req.query.store||'all').toLowerCase();
+ if(!q) return res.status(400).json({error:'Missing q'});
+ if(!['all','bauhaus','hornbach','obi'].includes(store)) return res.status(400).json({error:'Unsupported store'});
+ const providers=store==='all'?['bauhaus','hornbach','obi']:[store], errors=[];
+ const request=async provider=>{try{let url,headers;if(provider==='bauhaus'){if(!process.env.APISH_API_KEY)throw new Error('APISH_API_KEY not configured');url=new URL('https://api.api.sh/bauhaus/v1/search');url.searchParams.set('q',q);url.searchParams.set('count','8');headers={'x-api-key':process.env.APISH_API_KEY};}else{if(!process.env.SCRAPPA_API_KEY)throw new Error('SCRAPPA_API_KEY not configured');if(provider==='hornbach'){url=new URL('https://scrappa.co/api/hornbach/catalog');url.searchParams.set('query',q);}else{url=new URL('https://scrappa.co/api/obi/search');url.searchParams.set('term',q);url.searchParams.set('page','1');}headers={'X-API-KEY':process.env.SCRAPPA_API_KEY};}const response=await fetch(url,{headers,signal:AbortSignal.timeout(15000)});if(!response.ok)throw new Error('Provider HTTP '+response.status);const payload=await response.json();const raw=provider==='bauhaus'?(payload.items||[]):(payload.data?.products||payload.products||payload.data?.items||[]);return raw.slice(0,8).map(p=>({store:provider.toUpperCase(),id:String(p.id||p.product_id||p.article_number||''),name:String(p.name||p.title||p.product_name||''),brand:String(p.brand||''),price:Number(p.price??p.current_price??p.sale_price)||0,currency:String(p.currency||'EUR'),unit:String(p.unit||p.price_unit||''),url:String(p.url||p.product_url||p.link||''),image:String(p.image||p.image_url||p.thumbnail||'')})).filter(p=>p.name&&p.price>0);}catch(e){errors.push({store:provider.toUpperCase(),message:e.message});return [];}};
+ const results=await Promise.all(providers.map(request)), offers=results.flat().sort((a,b)=>a.price-b.price);
+ return res.status(200).json({query:q,requestedStore:store,fetchedAt:new Date().toISOString(),offers,errors});
 };
