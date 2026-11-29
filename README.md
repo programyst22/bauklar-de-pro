@@ -19,7 +19,7 @@ Mobile-first web app for small finishing-trade businesses in Germany.
 - Frontend: static HTML/CSS/JavaScript
 - Hosting and Git deployments: Vercel
 - Authentication and database: Supabase
-- Billing: not connected; Stripe intentionally deferred until plans and pricing are validated
+- Billing: Stripe Checkout + Customer Portal + signed webhooks; monthly START / PRO / BUSINESS plans
 
 ## Repository layout
 - `index.html` — current MVP frontend
@@ -49,3 +49,16 @@ Material consumption and productivity values are editable starting estimates, no
 - Material package content is editable; purchases round up to full packs. Shop prices are item prices; verify the exact package content and adjust the package-size field before accepting the estimate.
 - Server-side price proxy supports BAUHAUS via API.SH (`APISH_API_KEY`) and HORNBACH/OBI via Scrappa (`SCRAPPA_API_KEY`). Set keys in Vercel Environment Variables. Each retailer may be independently unavailable; offers do not guarantee local stock or final delivered price.
 - Verify consumption and system quantities against manufacturer technical data, actual site measurements, local availability and applicable standards.
+
+
+## v1.3 — subscriptions (Stripe)
+- Monthly plans: START €9.90, PRO €19.90, BUSINESS €39.90.
+- Stripe Checkout creates subscriptions; the signed webhook is the source of truth for activation, renewal, failed payment and cancellation.
+- Customer Portal provides payment-method and cancellation management.
+- START is limited to 3 active projects. Saving projects/calculations requires an active or trialing subscription.
+- Live multi-retailer price comparison is available only to active PRO and BUSINESS subscribers.
+- PDF offer export and employee/team management are shown as planned follow-up features, not currently available functionality.
+- Apply `supabase/subscription_entitlements.sql` to the connected database before enabling checkout.
+- Required Vercel environment variables (Preview first): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_START`, `STRIPE_PRICE_PRO`, `STRIPE_PRICE_BUSINESS`. Existing price providers additionally require `APISH_API_KEY` and `SCRAPPA_API_KEY`.
+- Set `APP_BASE_URL` to the approved application URL. Configure Stripe webhook endpoint `/api/billing/webhook` for `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`, and `invoice.paid`.
+- Do not use live Stripe keys until test-mode checkout, webhook signature verification, subscription status sync, cancellation and entitlement tests pass.
