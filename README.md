@@ -1,26 +1,41 @@
 # BauKlar DE PRO
 
-Mobile-first SaaS for small finishing-trade businesses in Germany.
+Mobile-first web app for small finishing-trade businesses in Germany.
 
-## Product scope
+## Gewerke
 - Malerarbeiten
 - Trockenbau
 - Spachtelarbeiten
 - Bodenverlegung
-- Project management and job costing
-- German and Russian UI
+
+## MVP functions
+- Email/password registration and login via Supabase Auth
+- Personal project list with customer and location fields
+- Live cost calculator: material quantity, material cost, labor time, labor cost, overhead, target margin, offer price and estimated profit
+- Saved calculation history
+- Responsive desktop and phone layouts
 
 ## Stack
-- Frontend: responsive web application
-- Hosting: Vercel
-- Database and authentication: Supabase
-- Billing: Stripe (planned; not yet enabled)
+- Frontend: static HTML/CSS/JavaScript
+- Hosting and Git deployments: Vercel
+- Authentication and database: Supabase
+- Billing: not connected; Stripe intentionally deferred until plans and pricing are validated
 
-## Current MVP status
-The first frontend prototype is deployed separately on Vercel. This repository is the source-of-truth project repository and is being initialized. Authentication and project data require the Supabase schema and RLS policies to be applied before production use.
+## Repository layout
+- `index.html` — current MVP frontend
+- `supabase/schema.sql` — schema baseline matching the connected Supabase project
 
-## Development
-The application is designed mobile-first. Never commit Supabase service-role keys, Stripe secret keys, or other server secrets. Only the Supabase publishable/anon key may be exposed in a browser client when Row Level Security is correctly enabled.
+## Deployment
+The GitHub repository `programyst22/bauklar-de-pro` is connected to Vercel project `bauklar-de-pro-app`. Pushes to `main` trigger production deployments.
 
-## Important
-Material consumption values and productivity rates are editable planning estimates. Users must verify them against manufacturer technical data and their own experience. BauKlar is not accounting or tax-advice software.
+## Language status
+The current interface is German. The account selector contains a Russian placeholder, but a complete Russian translation is not yet implemented. Do not market the app as fully bilingual until that work is complete.
+
+## Security
+- Browser code uses only the Supabase publishable key.
+- Row Level Security is enabled for all exposed application tables.
+- Policies restrict rows to the signed-in owner.
+- Never commit service-role keys, Stripe secrets, or other server credentials.
+
+## Important calculation note
+Material consumption and productivity values are editable starting estimates, not guaranteed norms. Verify them against manufacturer technical data, substrate, site conditions and your own measured productivity. Offer prices are planning calculations, not tax advice or a legally reviewed quotation. The app is not accounting or tax software.
