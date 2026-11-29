@@ -1,7 +1,7 @@
 /* BauKlar DE PRO — editable planning assumptions. Not an official price index. */
 (function(root){
   const CONFIG={
-    version:"2026-Q4-draft",
+    version:"2026-Q4-draft",\n    destatis:{index:141.7,baseYear:2021,quarter:"Q3 2026",referenceIndexQ4_2024:130.8,source:"https://www.destatis.de/DE/Themen/Wirtschaft/Konjunkturindikatoren/Preise/bpr110.html"},
     currency:"EUR",
     spread:0.12,
     rates:{einfamilienhaus:2200,reihenhaus:1950,doppelhaus:2050},
