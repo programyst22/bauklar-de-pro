@@ -63,6 +63,7 @@ async function syncSubscription(subscription, fallbackUserId) {
     stripe_customer_id: customerId || null,
     stripe_subscription_id: subscription.id || null,
     current_period_end: subscription.current_period_end ? new Date(subscription.current_period_end * 1000).toISOString() : null,
+    cancel_at_period_end: Boolean(subscription.cancel_at_period_end),
     updated_at: new Date().toISOString()
   };
   const response = await fetch(supabaseUrl + "/rest/v1/subscriptions?on_conflict=user_id", {
