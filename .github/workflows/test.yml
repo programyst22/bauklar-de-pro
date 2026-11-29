@@ -1,18 +1,17 @@
-name: Calculator tests
+name: Quality checks
 on:
   push:
     branches: [main]
   pull_request:
 jobs:
-  test:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check calc.js
-      - run: node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');const a=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];fs.writeFileSync('/tmp/bauklar-inline.js',a[a.length-1][1])"
-      - run: node --check /tmp/bauklar-inline.js
+          cache: npm
+          cache-dependency-path: package.json
       - run: npm install
-      - run: npm test
+      - run: npm run check
