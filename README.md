@@ -41,9 +41,11 @@ The current interface is German. The account selector contains a Russian placeho
 Material consumption and productivity values are editable starting estimates, not guaranteed norms. Verify them against manufacturer technical data, substrate, site conditions and your own measured productivity. Offer prices are planning calculations, not tax advice or a legally reviewed quotation. The app is not accounting or tax software.
 
 
-## v1.1 — geometry and live pricing
-- `bauklar-v11.js` adds wall/ceiling takeoff, opening deductions, drywall layer count, stud spacing, board dimensions, block dimensions and editable package sizes.
-- `api/prices.js` proxies BAUHAUS product search through API.SH. Set `APISH_API_KEY` as a Vercel environment variable; never expose the provider key in browser code.
-- Price search is optional. Manual prices remain usable if the provider is unavailable.
-- Retailer coverage in this release: BAUHAUS through API.SH. HORNBACH/OBI have no verified public official product-price API in this implementation. Trade wholesalers can later be added via IDS Connect, BMEcat or DATANORM with partner credentials/catalog data.
-- Quantity calculations are planning estimates, not engineering design. Validate profiles, fasteners, mortar consumption and block selection against the chosen manufacturer's system sheets and applicable standards.
+
+## v1.2 — measured quantities and multi-retailer prices
+- Wall and ceiling takeoff separated; door and window areas deducted using count and dimensions.
+- Drywall sheet count uses layer count and board dimensions; CW and UW profile quantities are estimates from entered wall length and spacing.
+- Masonry block count uses the selected block face dimensions and wall area.
+- Material package content is editable; purchases round up to full packs. Shop prices are item prices; verify the exact package content and adjust the package-size field before accepting the estimate.
+- Server-side price proxy supports BAUHAUS via API.SH (`APISH_API_KEY`) and HORNBACH/OBI via Scrappa (`SCRAPPA_API_KEY`). Set keys in Vercel Environment Variables. Each retailer may be independently unavailable; offers do not guarantee local stock or final delivered price.
+- Verify consumption and system quantities against manufacturer technical data, actual site measurements, local availability and applicable standards.
