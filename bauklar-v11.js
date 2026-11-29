@@ -28,8 +28,8 @@
     const id=m.id, factor=Number(m.factor)||0, reserve=1+waste/100;
     let q=area*factor*reserve;
     if(id==='board') q=ceil((area*g.layers*reserve)/Math.max(.01,g.boardArea));
-    if(id==='cw') q=(ceil((g.wallLength*100/(g.spacing||62.5))+1)+2*(g.doorCount+g.windowCount))*g.wallCount;
-    if(id==='uw') q=ceil(2*g.wallLength*g.wallCount/3);
+    if(id==='cw' && g.mode!=='manual') q=ceil((g.wallLength*100/(g.spacing||62.5))+1)*g.wallCount+2*(g.doorCount+g.windowCount);
+    if(id==='uw' && g.mode!=='manual') q=ceil(2*g.wallLength*g.wallCount/3);
     if(id==='brick'||id==='aac') q=ceil((g.mode==='manual'?area:g.walls)/Math.max(.0001,g.blockArea)*reserve);
     if(id==='screw') q=ceil(area*g.layers*factor*reserve);
     return Math.max(0,q);
