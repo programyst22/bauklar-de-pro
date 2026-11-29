@@ -89,6 +89,11 @@
       fields.appendChild(div);div.querySelector('input').addEventListener('change',e=>{m.packSize=Math.max(.001,Number(e.target.value)||1);window.calculate()});
     });
   };
+  function inferPackSize(product,unit){
+    const text=(String(product.name||'')+' '+String(product.subtitle||'')).toLowerCase().replace(',','.');
+    const patterns={kg:/([0-9]+(?:\\.[0-9]+)?)\\s*kg\\b/,Liter:/([0-9]+(?:\\.[0-9]+)?)\\s*l(?:iter)?\\b/,m:/([0-9]+(?:\\.[0-9]+)?)\\s*m(?:eter)?\\b/,'m²':/([0-9]+(?:\\.[0-9]+)?)\\s*m(?:²|2)\\b/,Stück:/([0-9]+)\\s*(?:stück|stk|pcs|schrauben)\\b/};
+    const match=patterns[unit]?.exec(text);return match?Math.max(.0001,Number(match[1])||1):1;
+  }
   async function fetchPrices(){
     const status=$('bkPriceStatus'),out=$('bkPriceResults'),btn=$('bkFetchPrices'),store=$('bkStore')?.value||'all';
     btn.disabled=true;status.textContent='Поиск предложений…';out.innerHTML='';
@@ -98,10 +103,10 @@
       let html='';
       for(const entry of results){const m=entry.material,offers=(entry.data.offers||[]).filter(p=>Number(p.price)>0).sort((a,b)=>a.price-b.price);if(!offers.length){html+='<div style="padding:8px 0;border-top:1px solid #e7ebf2;font-size:11px"><b>'+esc(m.name)+'</b>: '+esc((entry.data.errors||[]).map(e=>e.store+': '+e.message).join('; ')||'Нет совпадений')+'</div>';continue;}
         html+='<div style="padding:10px 0;border-top:1px solid #e7ebf2;font-size:11px"><b>'+esc(m.name)+'</b>';
-        for(const p of offers){const pack=1;html+='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed #edf0f5"><div><b>'+esc(p.store)+'</b> · '+esc(p.name)+'<br><b>'+money(p.price)+'</b> / '+esc(p.unit||'Packung')+'<br><a href="'+esc(p.url||'#')+'" target="_blank" rel="noopener">Artikel öffnen ↗</a></div><button type="button" class="btn secondary" data-material="'+esc(m.id)+'" data-price="'+Number(p.price)+'" data-url="'+esc(p.url||'')+'" style="padding:7px 9px">Preis übernehmen</button></div>';}
+        for(const p of offers){const pack=inferPackSize(p,m.unit);html+='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed #edf0f5"><div><b>'+esc(p.store)+'</b> · '+esc(p.name)+'<br><b>'+money(p.price)+'</b> / '+esc(p.unit||'Packung')+'<br><a href="'+esc(p.url||'#')+'" target="_blank" rel="noopener">Artikel öffnen ↗</a></div><button type="button" class="btn secondary" data-material="'+esc(m.id)+'" data-price="'+Number(p.price)+'" data-pack="'+pack+'" data-url="'+esc(p.url||'')+'" style="padding:7px 9px">Preis übernehmen</button></div>';}
         html+='</div>';}
       out.innerHTML=html||'Keine aktivierten Materialien.';
-      out.querySelectorAll('[data-material]').forEach(b=>b.addEventListener('click',()=>{const m=selectedMaterials.find(x=>x.id===b.dataset.material);if(!m)return;m.customPrice=Number(b.dataset.price);m.shopUrl=b.dataset.url;window.renderMaterialList();window.calculate();status.textContent='Preis übernommen. Preis bezieht sich auf den gefundenen Artikel; Gebindegröße bitte prüfen.';}));
+      out.querySelectorAll('[data-material]').forEach(b=>b.addEventListener('click',()=>{const m=selectedMaterials.find(x=>x.id===b.dataset.material);if(!m)return;m.customPrice=Number(b.dataset.price);m.packSize=Number(b.dataset.pack)||1;m.shopUrl=b.dataset.url;window.renderMaterialList();window.calculate();status.textContent='Preis übernommen. Preis bezieht sich auf den gefundenen Artikel; Gebindegröße bitte prüfen.';}));
       status.textContent='Vergleich abgeschlossen. Preise sind Momentaufnahmen; Versand, PLZ-Verfügbarkeit und Abholung können abweichen.';
     }catch(e){status.textContent='Preisvergleich не выполнен: '+e.message+'. Ручные цены доступны.';}finally{btn.disabled=false;}
   }
