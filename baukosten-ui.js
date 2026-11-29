@@ -15,7 +15,7 @@ function render(){
  $("hcBar").innerHTML=Object.entries(r.breakdown).map(([k,x],i)=>'<span title="'+x.label+': '+euro(x.amount)+'" style="width:'+(x.share*100)+'%;background:'+colors[i]+'"></span>').join("");
  $("hcAncillary").innerHTML=Object.entries(r.ancillary).map(([k,x])=>'<div class="house-row"><span>'+x.label+' ('+(x.rate*100).toLocaleString("de-DE")+'%)</span><b>'+euro(x.amount)+'</b></div>').join("");
  $("hcAssumptions").innerHTML=r.assumptions.map(x=>"<li>"+x+"</li>").join("");
- $("hcSource").textContent="Модель "+r.meta.version+". "+r.meta.regionSource+". "+r.meta.disclaimer;
+ $("hcSource").textContent="Модель "+r.meta.version+". "+r.meta.regionSource+". Индекс Destatis для жилых зданий: "+cfg.destatis.index+" (2021=100), "+cfg.destatis.quarter+"; это общегерманский индекс, не региональный коэффициент. "+r.meta.disclaimer;
  }catch(e){$("houseMid").textContent="Проверьте параметры";$("houseRange").textContent=e.message;$("hcBreakdown").innerHTML="";$("hcBar").innerHTML="";}
 }
 function params(){const v=input();return new URLSearchParams({tool:"hausbau",...Object.fromEntries(Object.entries(v).map(([k,x])=>[k,String(x)]))});}
