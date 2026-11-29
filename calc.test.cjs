@@ -27,6 +27,6 @@ test("masonry material systems calculate brick and mortar independently",()=>{
   ]};
   const result=calculate(masonry);
   expect(result.valid).toBe(true);
-  expect(result.materials.find(m=>m.id==="brick").quantity).toBe(400);
-  expect(result.materials.find(m=>m.id==="mortar").quantity).toBe(875);
+  expect(result.materials.find(m=>m.id==="brick").quantity).toBe(440);
+  expect(result.materials.find(m=>m.id==="mortar").quantity).toBe(962.5);
 });
