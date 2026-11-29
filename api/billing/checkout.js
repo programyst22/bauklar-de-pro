@@ -1,4 +1,4 @@
-const { requireUser, getOwnSubscription } = require("../_lib/auth");
+const { requireUser, getOwnSubscription } = require("../../lib/billing-auth");
 
 const PLANS = {
   start: { env: "STRIPE_PRICE_START" },
