@@ -17,7 +17,7 @@ Mobile-first web app for small finishing-trade businesses in Germany.
 - Jest unit tests for the calculation engine, with GitHub Actions syntax checks
 - Saved calculation history
 - Responsive desktop and phone layouts
-- NEATLAB Super Admin Dashboard design system: dark theme by default, light theme toggle, Poppins/Montserrat typography, Material-style icon tiles, charts and tables
+- "Signature" design system: quiet-luxury dark workspace (warm obsidian surfaces, champagne-brass accent) with a warm ivory light theme, Fraunces display numerals + Inter UI typography, hairline detailing, SVG line icons, glass top bar, project modal and print-optimized quote export
 
 ## Stack
 - Frontend: static HTML/CSS/JavaScript
