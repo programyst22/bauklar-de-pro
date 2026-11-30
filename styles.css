@@ -170,3 +170,55 @@ td{color:#596170}
 .trade-chart-fill.trade-boden{background:#32b900}
 @media(max-width:1050px){.dashboard-widgets{grid-template-columns:1fr}}
 @media(max-width:700px){.dashboard-widgets{gap:10px;margin-bottom:10px}.chart-panel{padding:14px}.chart-area{min-height:160px}.chart-axis{font-size:9px}}
+
+
+/* ── NEATLAB auth screen: visible before sign-in ── */
+.authwrap{
+  min-height:100svh;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(48,79,210,.08),transparent 38%),
+    radial-gradient(ellipse at 92% 92%,rgba(22,168,232,.07),transparent 34%),
+    #f3f4fa;
+  padding:28px;
+}
+.authcard{
+  width:min(440px,100%);
+  padding:38px 36px 32px;
+  border:1px solid #e8eaf1;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 24px 70px rgba(37,48,82,.10);
+}
+.authcard .brand{padding:0 0 32px;gap:13px}
+.authcard .brandmark{
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(145deg,#304fd2,#16a8e8);
+  color:#fff;font-size:21px;
+}
+.authcard .brand strong{font-size:18px;color:#343b4b}
+.authcard .brand small{font-size:9px;color:#9298a5;letter-spacing:1.55px}
+.authcard .eyebrow{font-size:9px;letter-spacing:1.4px;color:#304fd2;margin-bottom:8px}
+.authcard h1{font-size:27px;line-height:1.2;letter-spacing:-.8px;color:#343b4b;margin:8px 0}
+.authcard p{font-size:12px;line-height:1.7;color:#858b99;margin:0 0 24px}
+.authcard .field{margin:16px 0}
+.authcard .field label{font-size:10px;color:#626a7a;margin-bottom:7px}
+.authcard .field input{
+  min-height:46px;padding:12px 13px;border:1px solid #e3e6ee;
+  border-radius:6px;background:#fafbfe;font-size:13px;
+}
+.authcard .field input:focus{
+  border-color:#8799ee;box-shadow:0 0 0 3px rgba(48,79,210,.09);outline:0;
+}
+.authcard .btn{
+  min-height:46px;width:100%;margin-top:7px;border-radius:6px;
+  background:#304fd2;color:#fff;font-size:12px;box-shadow:none;
+}
+.authcard .btn:hover{background:#263fb5}
+.authnote{font-size:10px;line-height:1.7;color:#9298a5;margin-top:20px}
+.authnote a{color:#304fd2;font-weight:700;text-decoration:none}
+@media(max-width:520px){
+  .authwrap{padding:16px}
+  .authcard{padding:29px 22px 24px;border-radius:10px}
+  .authcard .brand{padding-bottom:26px}
+  .authcard h1{font-size:24px}
+}
