@@ -22,14 +22,18 @@ Mobile-first web app for small finishing-trade businesses in Germany.
 - Billing: Stripe Checkout + Customer Portal + signed webhooks; monthly START / PRO / BUSINESS plans
 
 ## Repository layout
-- `index.html` — current MVP frontend
-- `supabase/schema.sql` — schema baseline matching the connected Supabase project
+- `index.html` — mobile-first application frontend and bilingual UI
+- `bauklar-v11.js` — geometry and packaging-aware quantity calculations
+- `manifest.webmanifest`, `icon.svg`, `sw.js` — installable PWA shell and offline app shell
+- `api/` — server-side Stripe billing and retailer price routes
+- `supabase/schema.sql` — schema baseline
+- `supabase/subscription_entitlements.sql` — subscription access enforcement
 
 ## Deployment
 The GitHub repository `programyst22/bauklar-de-pro` is connected to Vercel project `bauklar-de-pro-app`. Pushes to `main` trigger production deployments.
 
 ## Language status
-The current interface is German. The account selector contains a Russian placeholder, but a complete Russian translation is not yet implemented. Do not market the app as fully bilingual until that work is complete.
+The interface defaults to Russian and includes a German language option. Static labels, calculator fields, material-system names, pricing UI, account and subscription messages are localized; the selected language is remembered on the device. Official retailer product titles and external provider error details may remain in their original language so users can identify the exact purchasable item and source.
 
 ## Security
 - Browser code uses only the Supabase publishable key.
@@ -62,3 +66,20 @@ Material consumption and productivity values are editable starting estimates, no
 - Required Vercel environment variables (Preview first): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_START`, `STRIPE_PRICE_PRO`, `STRIPE_PRICE_BUSINESS`. Existing price providers additionally require `APISH_API_KEY` and `SCRAPPA_API_KEY`.
 - Set `APP_BASE_URL` to the approved application URL. In Stripe Customer Portal settings, enable payment-method updates, cancellation, and plan switching for the three monthly Price IDs. Configure Stripe webhook endpoint `/api/billing/webhook` for `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`, and `invoice.paid`.
 - Do not use live Stripe keys until test-mode checkout, webhook signature verification, subscription status sync, cancellation and entitlement tests pass.
+
+
+## Preview launch checklist
+
+The preview branch is `feature/bauklar-visual-refresh`. Production is intentionally unchanged.
+The Supabase entitlement triggers and `subscriptions.cancel_at_period_end` column have been applied and verified on the connected BauKlar database.
+
+Before enabling paid subscriptions, configure these Vercel Preview variables for the preview branch:
+- `STRIPE_SECRET_KEY` (Stripe test key first)
+- `STRIPE_WEBHOOK_SECRET`
+- `STRIPE_PRICE_START`, `STRIPE_PRICE_PRO`, `STRIPE_PRICE_BUSINESS` (monthly EUR price IDs)
+- `SUPABASE_SECRET_KEY` (server-only; never expose to browser)
+- `APISH_API_KEY` and `SCRAPPA_API_KEY` (retailer search providers)
+
+Set the Stripe webhook URL to the preview deployment's `/api/billing/webhook` route and subscribe to the event types handled in `api/billing/webhook.js`. Configure the Stripe Customer Portal for plan changes, payment-method updates and cancellation. Run test-mode checkout, webhook, renewal, cancellation and entitlement tests before moving billing to production.
+
+Before public launch in Germany, supply and review the operator's legal identity and contact details for the Impressum, Datenschutz, subscription terms, price/tax disclosure and statutory cancellation flow. These cannot be completed with invented company details.
